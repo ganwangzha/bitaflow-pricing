@@ -1,0 +1,55 @@
+provider: moonshot
+label: 月之暗面 Moonshot (Kimi)
+currency: CNY
+pricing_url: https://platform.moonshot.cn/docs/pricing/chat
+
+models:
+  # ==================== Kimi K3 系列官网在售旗舰模型 ====================
+  kimi-k3.1-pro:
+    category: chat
+    input: 13.0
+    cached_input: 1.3
+    cache_write: 13.0
+    cache_write_1h: 26.0
+    output: 68.0
+    note: "Kimi K3.1 Pro 官方标价（1M 上下文，支持 5m/1h 显式缓存写入与缓存读取 10% 折扣）"
+
+  kimi-k3.1-pro-highspeed:
+    category: chat
+    input: 26.0
+    cached_input: 1.3
+    cache_write: 26.0
+    cache_write_1h: 52.0
+    output: 136.0
+    note: "Kimi K3.1 Pro Highspeed 高速版官方标价"
+
+  kimi-k3:
+    category: chat
+    input: 20.0
+    cached_input: 2.0
+    cache_write: 20.0
+    cache_write_1h: 40.0
+    output: 100.0
+    note: "Kimi K3 官方标价（1M 上下文，支持 5m/1h 显式缓存写入与读取）"
+
+  # ==================== Kimi K2.x 官网在售过渡模型 ====================
+  kimi-k2.7-code:
+    category: chat
+    input: 6.5
+    cached_input: 1.3
+    output: 27.0
+    note: "Kimi K2.7 Code 编程模型官方标价"
+
+  kimi-k2.7-code-highspeed:
+    category: chat
+    input: 13.0
+    cached_input: 2.6
+    output: 54.0
+    note: "Kimi K2.7 Code Highspeed 编程高速版官方标价"
+
+  kimi-k2.6:
+    category: chat
+    input: 6.5
+    cached_input: 1.1
+    output: 27.0
+    note: "Kimi K2.6 官方标价"

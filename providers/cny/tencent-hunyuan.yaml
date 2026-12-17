@@ -1,0 +1,111 @@
+provider: tencent
+label: 腾讯混元大模型 (TokenHub / Hunyuan)
+currency: CNY
+pricing_url: https://cloud.tencent.com/document/product/1823/130055
+
+models:
+  # ==================== 腾讯混元语言模型 (TokenHub 后付费目录原价) ====================
+  hy4:
+    category: chat
+    aliases:
+      - hy4-preview
+    input: 6.0
+    cached_input: 0.3
+    output: 18.0
+    note: "腾讯混元 Hy4 / Hy4 Preview 官方目录价（注：2026-12-31 前官方结算享 5 折优惠）"
+
+  hy4-flash:
+    category: chat
+    input: 0.5
+    cached_input: 0.02
+    output: 2.0
+    note: "腾讯混元 Hy4 Flash 官方目录价"
+
+  hy3:
+    category: chat
+    input: 1.0
+    cached_input: 0.25
+    output: 4.0
+    note: "腾讯混元 Hy3 官方目录价"
+
+  hy-mt3-pro:
+    category: chat
+    aliases:
+      - hy-mt3-plus
+      - hy-mt2-pro
+      - hy-mt2-plus
+    input: 0.5
+    output: 2.0
+    note: "腾讯混元翻译模型 Hy-MT3-Pro / Plus 官方单价"
+
+  hy-mt3-lite:
+    category: chat
+    aliases:
+      - hy-mt2-lite
+    input: 0.3
+    output: 1.2
+    note: "腾讯混元轻量翻译模型 Hy-MT3-Lite 官方单价"
+
+  hunyuan-role-latest:
+    category: chat
+    aliases:
+      - hy-role
+    input: 2.4
+    output: 9.6
+    note: "腾讯混元角色扮演模型 Hy-Role 官方单价"
+
+  # ==================== 多模态视觉理解模型 ====================
+  hy-vision-2.0-instruct:
+    category: chat
+    input: 7.5
+    output: 17.5
+    note: "腾讯混元 HY-Vision-2.0-Instruct 多模态理解模型"
+
+  hy-vision-1.5-thinking:
+    category: chat
+    aliases:
+      - hy-vision-video
+    input: 3.0
+    output: 9.0
+    note: "腾讯混元 HY-Vision-1.5-Thinking / HY-Vision-Video 视觉推理模型"
+
+  # ==================== 图像、视频与语音模型 ====================
+  hy-image-3.5:
+    category: image
+    aliases:
+      - hy-image-3.5-preview
+    input: 0.0
+    output: 10.0
+    image_output: 10.0
+    note: "腾讯混元 Hy-Image-3.5 按 Token 计费 10元/百万Tokens（1K 标准图 15,000 tokens = 0.15元/张，2K 20,000 tokens = 0.20元/张）"
+
+  hy-image-v3.0:
+    category: image
+    fixed: 0.2
+    per_image: true
+    note: "腾讯混元 HY-Image-V3.0 官方按张计费 0.20元/张"
+
+  hy-image-lite:
+    category: image
+    fixed: 0.099
+    per_image: true
+    note: "腾讯混元 HY-Image-Lite 官方按张计费 0.099元/张"
+
+  hy-video-1.5:
+    category: video
+    expr: 'tier("base", seconds * 0.3)'
+    note: "腾讯混元 Hy-Video-1.5 文/图生视频 720P 官方折合单价 0.30元/秒（30,000 tokens/秒 × 10元/百万tokens）"
+
+  hy-asr-3.0:
+    category: audio
+    aliases:
+      - hy-asr-3.0-preview
+    input: 10.0
+    output: 0.0
+    note: "腾讯混元语音识别 Hy-ASR-3.0 官方单价 10元/百万Tokens（22 tokens/秒，折合 0.00022元/秒）"
+
+  hy-simulmt:
+    category: audio
+    input: 300.0
+    output: 0.0
+    note: "腾讯混元语音同传 Hy-SimulMT 官方单价 300元/百万Tokens（22 tokens/秒，折合 0.0066元/秒）"

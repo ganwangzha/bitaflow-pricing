@@ -1,0 +1,330 @@
+provider: zhipu
+label: 智谱清言 (BigModel GLM)
+currency: CNY
+pricing_url: https://docs.bigmodel.cn/cn/guide/start/pricing.md
+
+models:
+  # ==================== 旗舰与最新文本/多模态模型 ====================
+  glm-5.4:
+    category: chat
+    input: 8.0
+    cached_input: 2.0
+    output: 28.0
+    note: "智谱 GLM-5.4 最新全模态旗舰（1M 上下文，官方单价 8 / 2 / 28 元）"
+
+  glm-5.3:
+    category: chat
+    input: 8.0
+    cached_input: 2.0
+    output: 28.0
+    note: "智谱 GLM-5.3 1M 上下文旗舰文本模型"
+
+  glm-5.3-flash:
+    category: chat
+    input: 0.8
+    cached_input: 0.23
+    output: 2.8
+    note: "智谱 GLM-5.3-Flash 原生多模态高速模型（1M 上下文标准价）"
+
+  glm-5.3-flashx:
+    category: chat
+    aliases:
+      - glm-5.3-flashx-legal
+    input: 2.0
+    cached_input: 0.57
+    output: 7.0
+    note: "智谱 GLM-5.3-FlashX / Legal 增强高速多模态模型"
+
+  glm-5.2:
+    category: chat
+    input: 8.0
+    cached_input: 2.0
+    output: 28.0
+    note: "智谱 GLM-5.2 1M 上下文旗舰模型"
+
+  glm-5.1:
+    category: chat
+    note: "智谱 GLM-5.1 两档上下文阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 6.0
+        cached_input: 1.3
+        output: 24.0
+      - name: 32k_plus
+        input: 8.0
+        cached_input: 2.0
+        output: 28.0
+
+  glm-5-turbo:
+    category: chat
+    note: "智谱 GLM-5-Turbo 两档上下文阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 5.0
+        cached_input: 1.2
+        output: 22.0
+      - name: 32k_plus
+        input: 7.0
+        cached_input: 1.8
+        output: 26.0
+
+  glm-5:
+    category: chat
+    note: "智谱 GLM-5 两档上下文阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 4.0
+        cached_input: 1.0
+        output: 18.0
+      - name: 32k_plus
+        input: 6.0
+        cached_input: 1.5
+        output: 22.0
+
+  # ==================== 经典在售文本模型 ====================
+  glm-4.7:
+    category: chat
+    expr: 'len < 32000 && c < 200 ? tier("0_32k_short", p * 2 + cr * 0.4 + c * 8) : len < 32000 ? tier("0_32k", p * 3 + cr * 0.6 + c * 14) : tier("32k_200k", p * 4 + cr * 0.8 + c * 16)'
+    note: "GLM-4.7 官方输入×输出双维阶梯定价（[0,32K) 短输出 2/0.4/8、长输出 3/0.6/14，[32K,200K) 4/0.8/16）"
+
+  glm-4.5-air:
+    category: chat
+    expr: 'len < 32000 && c < 200 ? tier("0_32k_short", p * 0.8 + cr * 0.16 + c * 2) : len < 32000 ? tier("0_32k", p * 0.8 + cr * 0.16 + c * 6) : tier("32k_128k", p * 1.2 + cr * 0.24 + c * 8)'
+    note: "GLM-4.5-Air 官方输入×输出双维阶梯定价（[0,32K) 短输出 0.8/0.16/2、长输出 0.8/0.16/6，[32K,128K) 1.2/0.24/8）"
+
+  glm-4.7-flashx:
+    category: chat
+    input: 0.5
+    cached_input: 0.1
+    output: 3.0
+    note: "GLM-4.7-FlashX (200K 上下文)"
+
+  glm-4.7-flash:
+    category: chat
+    input: 0.0
+    cached_input: 0.0
+    output: 0.0
+    note: "GLM-4.7-Flash 官方免费模型 (200K 上下文)"
+
+  glm-4-plus:
+    category: chat
+    input: 5.0
+    cached_input: 2.5
+    output: 5.0
+    note: "GLM-4-Plus (128K 上下文)"
+
+  glm-4-air-250414:
+    category: chat
+    input: 0.5
+    cached_input: 0.25
+    output: 0.5
+    note: "GLM-4-Air-250414 (128K 上下文)"
+
+  glm-4-airx:
+    category: chat
+    input: 10.0
+    output: 10.0
+    note: "GLM-4-AirX 极速推理模型"
+
+  glm-4-long:
+    category: chat
+    input: 1.0
+    cached_input: 0.5
+    output: 1.0
+    note: "GLM-4-Long 1M 长文本模型"
+
+  glm-4-assistant:
+    category: chat
+    input: 5.0
+    output: 5.0
+    note: "GLM-4-Assistant 智能体模型"
+
+  glm-z1-air:
+    category: chat
+    input: 0.5
+    output: 0.5
+    note: "GLM-Z1-Air 推理模型"
+
+  glm-z1-airx:
+    category: chat
+    input: 5.0
+    output: 5.0
+    note: "GLM-Z1-AirX 极速推理模型"
+
+  glm-z1-flashx:
+    category: chat
+    input: 0.1
+    output: 0.1
+    note: "GLM-Z1-FlashX 轻量推理模型"
+
+  glm-4-flashx-250414:
+    category: chat
+    input: 0.1
+    cached_input: 0.05
+    output: 0.1
+    note: "GLM-4-FlashX-250414 轻量高速模型"
+
+  glm-4-flash-250414:
+    category: chat
+    aliases:
+      - glm-z1-flash
+    input: 0.0
+    output: 0.0
+    note: "GLM-4-Flash-250414 / GLM-Z1-Flash 官方免费模型"
+
+  codegeex-4:
+    category: chat
+    input: 0.1
+    output: 0.1
+    note: "CodeGeeX-4 代码生成模型 (128K)"
+
+  # ==================== 视觉理解与 OCR 模型 ====================
+  glm-ocr:
+    category: chat
+    input: 0.2
+    output: 0.2
+    note: "GLM-OCR 专业文档与图片识别模型"
+
+  glm-5v-turbo:
+    category: chat
+    note: "GLM-5V-Turbo 视觉理解两档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 5.0
+        cached_input: 1.2
+        output: 22.0
+      - name: 32k_plus
+        input: 7.0
+        cached_input: 1.8
+        output: 26.0
+
+  glm-4.6v:
+    category: chat
+    note: "GLM-4.6V 视觉理解两档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 1.0
+        cached_input: 0.2
+        output: 3.0
+      - name: 32k_128k
+        input: 2.0
+        cached_input: 0.4
+        output: 6.0
+
+  glm-4.6v-flashx:
+    category: chat
+    note: "GLM-4.6V-FlashX 视觉理解两档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 0.15
+        cached_input: 0.03
+        output: 1.5
+      - name: 32k_128k
+        input: 0.3
+        cached_input: 0.03
+        output: 3.0
+
+  glm-4.6v-flash:
+    category: chat
+    aliases:
+      - glm-4v-flash
+      - glm-4.1v-thinking-flash
+    input: 0.0
+    output: 0.0
+    note: "GLM-4.6V-Flash / 4V-Flash / 4.1V-Thinking-Flash 官方免费视觉模型"
+
+  glm-4.5v:
+    category: chat
+    note: "GLM-4.5V 视觉理解两档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 2.0
+        cached_input: 0.4
+        output: 6.0
+      - name: 32k_64k
+        input: 4.0
+        cached_input: 0.8
+        output: 12.0
+
+  glm-4v-plus-0111:
+    category: chat
+    input: 4.0
+    cached_input: 2.0
+    output: 4.0
+    note: "GLM-4V-Plus-0111 视觉理解模型"
+
+  glm-4.1v-thinking-flashx:
+    category: chat
+    input: 2.0
+    output: 2.0
+    note: "GLM-4.1V-Thinking-FlashX 视觉推理模型"
+
+  # ==================== 多模态图像与视频生成 ====================
+  glm-image:
+    category: image
+    fixed: 0.1
+    per_image: true
+    note: "GLM-Image 图像生成官方单价 0.10元/次"
+
+  cogview-4:
+    category: image
+    fixed: 0.06
+    per_image: true
+    note: "CogView-4 图像生成官方单价 0.06元/次"
+
+  cogview-3-flash:
+    category: image
+    fixed: 0.0
+    per_image: true
+    note: "CogView-3-Flash 官方免费图像生成模型"
+
+  cogvideox-3:
+    category: video
+    fixed: 1.0
+    note: "CogVideoX-3 视频生成官方单价 1.00元/次"
+
+  cogvideox-2:
+    category: video
+    fixed: 0.5
+    note: "CogVideoX-2 视频生成官方单价 0.50元/次"
+
+  cogvideox-flash:
+    category: video
+    fixed: 0.0
+    note: "CogVideoX-Flash 官方免费视频生成模型"
+
+  # ==================== 语音、向量与重排序模型 ====================
+  glm-asr-2512:
+    category: audio
+    input: 16.0
+    output: 0.0
+    note: "GLM-ASR-2512 语音识别模型（输入 16元/百万Tokens，输出不计费）"
+
+  glm-4-voice:
+    category: audio
+    input: 80.0
+    output: 80.0
+    note: "GLM-4-Voice 端到端语音对话模型 80元/百万Tokens"
+
+  embedding-3:
+    category: embedding
+    aliases:
+      - embedding-2
+    input: 0.5
+    output: 0.0
+    note: "智谱 Embedding-3 / Embedding-2 文本向量官方单价 0.50元/百万Tokens"
+
+  rerank:
+    category: rerank
+    aliases:
+      - glm-rerank-pro
+    input: 0.8
+    output: 0.0
+    note: "智谱 Rerank / GLM-rerank-pro 语义重排序官方单价 0.80元/百万Tokens"

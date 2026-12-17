@@ -1,0 +1,42 @@
+provider: vidu
+label: 生数科技 Vidu Video
+currency: CNY
+pricing_url: https://platform.vidu.cn/docs/overview/pricing
+
+models:
+  # ==================== 生数 Vidu 官网积分单价 (1 积分 = 0.03125 元 RMB) ====================
+  viduq4-preview:
+    category: video
+    expr: 'tier("base", credits * 0.03125)'
+    note: "Vidu Q4 Preview 官方积分单价（1 积分 = 0.03125 元，540p~4K 按任务实际消耗积分结算）"
+
+  viduq3-pro:
+    category: video
+    aliases:
+      - viduq3-pro-fast
+      - viduq3
+      - viduq3-mix
+    expr: 'tier("base", credits * 0.03125)'
+    note: "Vidu Q3 系列官方积分单价（1 积分 = 0.03125 元）"
+
+  viduq3-turbo:
+    category: video
+    expr: 'tier("base", credits * 0.03125)'
+    note: "Vidu Q3 Turbo 官方积分单价（1 积分 = 0.03125 元）"
+
+  viduq2-pro:
+    category: video
+    aliases:
+      - viduq2-turbo
+      - viduq2-pro-fast
+      - viduq2
+    expr: 'tier("base", credits * 0.03125)'
+    note: "Vidu Q2 系列官方积分单价（1 积分 = 0.03125 元）"
+
+  viduq1:
+    category: video
+    aliases:
+      - viduq1-classic
+      - vidu2.0
+    expr: 'tier("base", credits * 0.03125)'
+    note: "Vidu Q1 / 2.0 系列官方积分单价（1 积分 = 0.03125 元）"

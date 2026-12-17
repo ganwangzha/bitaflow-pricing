@@ -1,0 +1,39 @@
+provider: cohere
+label: Cohere
+currency: USD
+pricing_url: https://cohere.com/pricing
+
+models:
+  command-r-plus-08-2024:
+    category: chat
+    input: 2.5
+    output: 10.0
+    note: "Cohere 官网公示按量 API 价格"
+
+  command-r-plus-04-2024:
+    category: chat
+    input: 3.0
+    output: 15.0
+
+  command-r-03-2024:
+    category: chat
+    input: 0.5
+    output: 1.5
+
+  c4ai-aya-expanse-32b:
+    category: chat
+    aliases:
+      - c4ai-aya-expanse-8b
+    input: 0.5
+    output: 1.5
+    note: "Cohere Aya Expanse (8B/32B) 官网公示按量 API 价格"
+
+  command:
+    category: chat
+    input: 1.0
+    output: 2.0
+
+  command-light:
+    category: chat
+    input: 0.3
+    output: 0.6

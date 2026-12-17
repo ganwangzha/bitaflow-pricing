@@ -1,0 +1,83 @@
+provider: mistral
+label: Mistral AI
+currency: USD
+pricing_url: https://docs.mistral.ai/llms/inference/pricing/llms.txt
+
+models:
+  mistral-large-latest:
+    category: chat
+    aliases:
+      - mistral-large-4
+      - mistral-large-4-0
+    input: 0.7
+    cached_input: 0.07
+    output: 2.1
+    note: "Mistral Large 4 官网美元标价"
+
+  mistral-small-latest:
+    category: chat
+    aliases:
+      - mistral-small-2603
+      - mistral-small-4-0-26-03
+    input: 0.15
+    output: 0.6
+    note: "Mistral Small 4 官网美元标价"
+
+  ministral-14b-latest:
+    category: chat
+    aliases:
+      - ministral-14b-2512
+      - ministral-3-14b-25-12
+    input: 0.2
+    output: 0.2
+
+  ministral-8b-latest:
+    category: chat
+    aliases:
+      - ministral-8b-2512
+      - ministral-3-8b-25-12
+    input: 0.15
+    output: 0.15
+
+  ministral-3b-latest:
+    category: chat
+    aliases:
+      - ministral-3b-2512
+      - ministral-3-3b-25-12
+    input: 0.1
+    output: 0.1
+
+  magistral-medium:
+    category: chat
+    aliases:
+      - magistral-medium-latest
+    input: 2.0
+    output: 5.0
+
+  magistral-small:
+    category: chat
+    aliases:
+      - magistral-small-latest
+    input: 0.5
+    output: 1.5
+
+  open-mistral-7b:
+    category: chat
+    aliases:
+      - mistral-7b
+    input: 0.25
+    output: 0.25
+
+  codestral-embed:
+    category: embedding
+    aliases:
+      - codestral-embed-2505
+    input: 0.15
+    output: 0.0
+
+  mistral-embed:
+    category: embedding
+    aliases:
+      - mistral-embed-2312
+    input: 0.1
+    output: 0.0

@@ -1,0 +1,100 @@
+provider: baidu
+label: 百度智能云千帆 (文心 ERNIE)
+currency: CNY
+pricing_url: https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+
+models:
+  # ==================== 文心 ERNIE 在线推理按量后付费官方标价 ====================
+  ernie-5.5-flash-preview:
+    category: chat
+    aliases:
+      - ernie-5.5-flash
+    input: 2.0
+    cached_input: 0.2
+    output: 8.0
+    time_rule:
+      calendar_mode: daily
+      window_kind: peak_windows
+      windows:
+        - { start: "08:00", end: "22:00" }
+      off_peak_ratio: 0.5
+    note: "ERNIE-5.5-Flash-Preview 官方目录原价（08:00-22:00 高峰 2/0.2/8 元，22:00-次日08:00 空闲 5 折）"
+
+  ernie-light-dt-1.0:
+    category: chat
+    aliases:
+      - ernie-light-dt
+    input: 8.0
+    cached_input: 0.8
+    output: 28.0
+    note: "ERNIE-Light-DT-1.0 官方按量单价"
+
+  ernie-5.1:
+    category: chat
+    note: "ERNIE-5.1 官方两档上下文阶梯单价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 4.0
+        output: 18.0
+      - name: 32k_128k
+        input: 6.0
+        output: 22.0
+
+  unlimited-svg:
+    category: chat
+    input: 2.0
+    output: 8.0
+    note: "百度千帆 Unlimited-SVG 视觉理解与矢量生成模型"
+
+  qianfan-ocr:
+    category: chat
+    input: 0.45
+    output: 1.8
+    note: "百度千帆 Qianfan-OCR 文档识别模型"
+
+  # ==================== 图像与视频生成 ====================
+  musesteamer-air-image:
+    category: image
+    fixed: 0.05
+    per_image: true
+    note: "百度蒸汽机 Air 图像生成 0.05元/张 (1024x1024)"
+
+  musesteamer-air-i2v:
+    category: video
+    expr: 'tier("base", seconds * 0.2)'
+    note: "百度蒸汽机 Air 图生视频（官方 5秒 = 1元，折合 0.20元/秒）"
+
+  ernie-wizshot-me-2.0:
+    category: video
+    aliases:
+      - ernie-wizshot-me
+    expr: 'tier("base", seconds * 0.7)'
+    note: "文心一镜 ERNIE-Wizshot-ME 2.0 (1080P 0.70元/秒)"
+
+  ernie-wizshot-r1:
+    category: video
+    expr: 'video_input == "video" ? tier("video", seconds * 0.24) : tier("base", seconds * 0.157)'
+    note: "文心一镜 ERNIE-Wizshot-R1 (720P 无视频输入 0.157元/秒，含视频输入 0.24元/秒)"
+
+  # ==================== 文本向量与重排序 ====================
+  embedding-v1:
+    category: embedding
+    input: 0.5
+    output: 0.0
+    note: "百度千帆 Embedding-V1 文本向量模型"
+
+  bge-large-zh:
+    category: embedding
+    aliases:
+      - bge-large-en
+      - tao-8k
+    input: 0.5
+    output: 0.0
+    note: "千帆托管 bge-large-zh / bge-large-en / tao-8k 文本向量官方单价"
+
+  bce-reranker-base:
+    category: rerank
+    input: 0.5
+    output: 0.0
+    note: "千帆托管 bce-reranker-base 文本重排序官方单价"

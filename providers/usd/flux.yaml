@@ -1,0 +1,69 @@
+provider: flux
+label: Black Forest Labs (FLUX)
+currency: USD
+pricing_url: https://docs.bfl.ml/pricing/
+
+models:
+  flux-3.1-image:
+    category: image
+    fixed: 0.03
+    per_image: true
+    note: "FLUX 3.1 Image Quality 1K 标准原价 $0.03/张（2026-12-31 前官网 75 折 $0.0225/张）"
+
+  flux-3.1-image-fast:
+    category: image
+    fixed: 0.015
+    per_image: true
+    note: "FLUX 3.1 Image Fast 1K 标准原价 $0.015/张（2026-12-31 前官网 75 折 $0.01125/张）"
+
+  flux-3-image:
+    category: image
+    fixed: 0.048
+    per_image: true
+    note: "FLUX 3 Image 1K 标准尺寸 $0.048/张"
+
+  flux-3-image-klein:
+    category: image
+    fixed: 0.009
+    per_image: true
+    note: "FLUX 3 Image Klein 1K 标准尺寸 $0.009/张"
+
+  flux-2-max:
+    category: image
+    fixed: 0.07
+    per_image: true
+    note: "FLUX.2 [max] 首 MP 基准价 $0.07/张"
+
+  flux-2-pro:
+    category: image
+    aliases:
+      - flux-2-pro-preview
+    fixed: 0.03
+    per_image: true
+    note: "FLUX.2 [pro] 首 MP 基准价 $0.03/张"
+
+  flux-2-flex:
+    category: image
+    fixed: 0.05
+    per_image: true
+    note: "FLUX.2 [flex] 首 MP 基准价 $0.05/张"
+
+  flux-2-klein-9b:
+    category: image
+    fixed: 0.015
+    per_image: true
+    note: "FLUX.2 [klein] 9B 首 MP 基准价 $0.015/张"
+
+  flux-2-klein-4b:
+    category: image
+    fixed: 0.014
+    per_image: true
+    note: "FLUX.2 [klein] 4B 首 MP 基准价 $0.014/张"
+
+  flux-pro-1.0-fill:
+    category: image
+    aliases:
+      - flux-1-fill-pro
+    fixed: 0.05
+    per_image: true
+    note: "FLUX.1 Fill [pro] 官网标价 $0.05/张"

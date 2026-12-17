@@ -1,0 +1,1454 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "updated_at": "2026-12-17",
+  "providers": {
+    "anthropic": {
+      "label": "Anthropic Claude",
+      "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "cohere": {
+      "label": "Cohere",
+      "pricing_url": "https://cohere.com/pricing"
+    },
+    "flux": {
+      "label": "Black Forest Labs (FLUX)",
+      "pricing_url": "https://docs.bfl.ml/pricing/"
+    },
+    "google": {
+      "label": "Google Gemini Developer API",
+      "pricing_url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "mistral": {
+      "label": "Mistral AI",
+      "pricing_url": "https://docs.mistral.ai/llms/inference/pricing/llms.txt"
+    },
+    "openai": {
+      "label": "OpenAI",
+      "pricing_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    "perplexity": {
+      "label": "Perplexity",
+      "pricing_url": "https://docs.perplexity.ai/guides/pricing"
+    },
+    "xai": {
+      "label": "xAI Grok",
+      "pricing_url": "https://docs.x.ai/docs/models"
+    }
+  },
+  "models": {
+    "c4ai-aya-expanse-32b": {
+      "provider": "cohere",
+      "category": "chat",
+      "note": "Cohere Aya Expanse (8B/32B) 官网公示按量 API 价格",
+      "aliases": [
+        "c4ai-aya-expanse-8b"
+      ],
+      "input": 0.5,
+      "output": 1.5
+    },
+    "chat-latest": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 5.0,
+      "cached_input": 0.5,
+      "output": 30.0
+    },
+    "claude-fable-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "aliases": [
+        "claude-mythos-5"
+      ],
+      "input": 10.0,
+      "cached_input": 1.0,
+      "cache_write": 12.5,
+      "cache_write_1h": 20.0,
+      "output": 50.0
+    },
+    "claude-fable-5-1": {
+      "provider": "anthropic",
+      "category": "chat",
+      "aliases": [
+        "claude-mythos-5-1"
+      ],
+      "input": 10.0,
+      "cached_input": 0.25,
+      "cache_write": 12.5,
+      "cache_write_1h": 20.0,
+      "output": 50.0
+    },
+    "claude-fable-5-2": {
+      "provider": "anthropic",
+      "category": "chat",
+      "note": "官网标准价（含 5m 缓存写入 1.25x、1h 缓存写入 2x、缓存读取 0.025x）",
+      "aliases": [
+        "claude-mythos-5-2"
+      ],
+      "input": 8.0,
+      "cached_input": 0.2,
+      "cache_write": 10.0,
+      "cache_write_1h": 16.0,
+      "output": 40.0
+    },
+    "claude-haiku-4-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "aliases": [
+        "claude-haiku-4-5-20251001"
+      ],
+      "input": 1.0,
+      "cached_input": 0.1,
+      "cache_write": 1.25,
+      "cache_write_1h": 2.0,
+      "output": 5.0
+    },
+    "claude-haiku-5-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "note": "Prompt ≤ 100K 与 > 100K 两档整单阶梯定价",
+      "tiers": [
+        {
+          "name": "0_100k",
+          "max_len": 100000,
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write": 0.125,
+          "cache_write_1h": 0.2,
+          "output": 0.5
+        },
+        {
+          "name": "100k_plus",
+          "input": 0.5,
+          "cached_input": 0.05,
+          "cache_write": 0.625,
+          "cache_write_1h": 1.0,
+          "output": 2.5
+        }
+      ]
+    },
+    "claude-opus-4-1": {
+      "provider": "anthropic",
+      "category": "chat",
+      "note": "Anthropic 官网所列云托管（Google Cloud / Bedrock）延续计费标准",
+      "aliases": [
+        "claude-opus-4-1-20250805",
+        "claude-opus-4",
+        "claude-opus-4-20250514"
+      ],
+      "input": 15.0,
+      "cached_input": 1.5,
+      "cache_write": 18.75,
+      "cache_write_1h": 30.0,
+      "output": 75.0
+    },
+    "claude-opus-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "aliases": [
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-opus-4-5-20251101"
+      ],
+      "input": 5.0,
+      "cached_input": 0.5,
+      "cache_write": 6.25,
+      "cache_write_1h": 10.0,
+      "output": 25.0
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "note": "缓存命中按 0.05x ($0.20/MTok) 计费",
+      "input": 4.0,
+      "cached_input": 0.2,
+      "cache_write": 5.0,
+      "cache_write_1h": 8.0,
+      "output": 20.0
+    },
+    "claude-sonnet-4-6": {
+      "provider": "anthropic",
+      "category": "chat",
+      "aliases": [
+        "claude-sonnet-4-5",
+        "claude-sonnet-4-5-20250929",
+        "claude-sonnet-4",
+        "claude-sonnet-4-20250514"
+      ],
+      "input": 3.0,
+      "cached_input": 0.3,
+      "cache_write": 3.75,
+      "cache_write_1h": 6.0,
+      "output": 15.0
+    },
+    "claude-sonnet-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "input": 2.0,
+      "cached_input": 0.2,
+      "cache_write": 2.5,
+      "cache_write_1h": 4.0,
+      "output": 10.0
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic",
+      "category": "chat",
+      "input": 2.0,
+      "cached_input": 0.1,
+      "cache_write": 2.5,
+      "cache_write_1h": 4.0,
+      "output": 10.0
+    },
+    "codestral-embed": {
+      "provider": "mistral",
+      "category": "embedding",
+      "aliases": [
+        "codestral-embed-2505"
+      ],
+      "input": 0.15,
+      "output": 0.0
+    },
+    "command": {
+      "provider": "cohere",
+      "category": "chat",
+      "input": 1.0,
+      "output": 2.0
+    },
+    "command-light": {
+      "provider": "cohere",
+      "category": "chat",
+      "input": 0.3,
+      "output": 0.6
+    },
+    "command-r-03-2024": {
+      "provider": "cohere",
+      "category": "chat",
+      "input": 0.5,
+      "output": 1.5
+    },
+    "command-r-plus-04-2024": {
+      "provider": "cohere",
+      "category": "chat",
+      "input": 3.0,
+      "output": 15.0
+    },
+    "command-r-plus-08-2024": {
+      "provider": "cohere",
+      "category": "chat",
+      "note": "Cohere 官网公示按量 API 价格",
+      "input": 2.5,
+      "output": 10.0
+    },
+    "flux-2-flex": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.2 [flex] 首 MP 基准价 $0.05/张",
+      "fixed": 0.05,
+      "per_image": true
+    },
+    "flux-2-klein-4b": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.2 [klein] 4B 首 MP 基准价 $0.014/张",
+      "fixed": 0.014,
+      "per_image": true
+    },
+    "flux-2-klein-9b": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.2 [klein] 9B 首 MP 基准价 $0.015/张",
+      "fixed": 0.015,
+      "per_image": true
+    },
+    "flux-2-max": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.2 [max] 首 MP 基准价 $0.07/张",
+      "fixed": 0.07,
+      "per_image": true
+    },
+    "flux-2-pro": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.2 [pro] 首 MP 基准价 $0.03/张",
+      "aliases": [
+        "flux-2-pro-preview"
+      ],
+      "fixed": 0.03,
+      "per_image": true
+    },
+    "flux-3-image": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX 3 Image 1K 标准尺寸 $0.048/张",
+      "fixed": 0.048,
+      "per_image": true
+    },
+    "flux-3-image-klein": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX 3 Image Klein 1K 标准尺寸 $0.009/张",
+      "fixed": 0.009,
+      "per_image": true
+    },
+    "flux-3.1-image": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX 3.1 Image Quality 1K 标准原价 $0.03/张（2026-12-31 前官网 75 折 $0.0225/张）",
+      "fixed": 0.03,
+      "per_image": true
+    },
+    "flux-3.1-image-fast": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX 3.1 Image Fast 1K 标准原价 $0.015/张（2026-12-31 前官网 75 折 $0.01125/张）",
+      "fixed": 0.015,
+      "per_image": true
+    },
+    "flux-pro-1.0-fill": {
+      "provider": "flux",
+      "category": "image",
+      "note": "FLUX.1 Fill [pro] 官网标价 $0.05/张",
+      "aliases": [
+        "flux-1-fill-pro"
+      ],
+      "fixed": 0.05,
+      "per_image": true
+    },
+    "gemini-2.5-flash-image": {
+      "provider": "google",
+      "category": "image",
+      "note": "官网按张输出价 $0.039/image",
+      "fixed": 0.039,
+      "per_image": true
+    },
+    "gemini-2.5-flash-lite": {
+      "provider": "google",
+      "category": "chat",
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.4,
+      "audio_input": 0.3
+    },
+    "gemini-2.5-flash-native-audio-preview-12-2025": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.5,
+      "output": 2.0,
+      "audio_input": 3.0,
+      "audio_output": 12.0
+    },
+    "gemini-2.5-flash-preview-tts": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.5,
+      "output": 0.0,
+      "audio_output": 10.0
+    },
+    "gemini-3-flash-preview": {
+      "provider": "google",
+      "category": "chat",
+      "input": 0.5,
+      "cached_input": 0.05,
+      "output": 3.0,
+      "audio_input": 1.0
+    },
+    "gemini-3-pro-image": {
+      "provider": "google",
+      "category": "image",
+      "note": "Nano Banana Pro：图像输出 $120/1M tokens",
+      "input": 2.0,
+      "output": 12.0,
+      "image_output": 120.0
+    },
+    "gemini-3.1-flash-image": {
+      "provider": "google",
+      "category": "image",
+      "note": "Nano Banana 2：图像输出 $60/1M tokens",
+      "input": 0.5,
+      "output": 3.0,
+      "image_output": 60.0
+    },
+    "gemini-3.1-flash-lite": {
+      "provider": "google",
+      "category": "chat",
+      "input": 0.25,
+      "cached_input": 0.025,
+      "output": 1.5,
+      "audio_input": 0.5
+    },
+    "gemini-3.1-flash-lite-image": {
+      "provider": "google",
+      "category": "image",
+      "input": 0.25,
+      "output": 1.5,
+      "image_output": 30.0
+    },
+    "gemini-3.1-flash-tts-preview": {
+      "provider": "google",
+      "category": "audio",
+      "aliases": [
+        "gemini-2.5-pro-preview-tts"
+      ],
+      "input": 1.0,
+      "output": 0.0,
+      "audio_output": 20.0
+    },
+    "gemini-3.1-pro-preview": {
+      "provider": "google",
+      "category": "chat",
+      "aliases": [
+        "gemini-3.1-pro-preview-customtools"
+      ],
+      "tiers": [
+        {
+          "name": "0_200k",
+          "max_len": 200000,
+          "input": 2.0,
+          "cached_input": 0.2,
+          "output": 12.0
+        },
+        {
+          "name": "200k_plus",
+          "input": 4.0,
+          "cached_input": 0.4,
+          "output": 18.0
+        }
+      ]
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "google",
+      "category": "chat",
+      "input": 0.3,
+      "cached_input": 0.03,
+      "output": 2.5
+    },
+    "gemini-3.5-transcribe": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.0,
+      "output": 12.0,
+      "audio_input": 2.0
+    },
+    "gemini-3.5-transcribe-live": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.0,
+      "output": 21.0,
+      "audio_input": 3.5
+    },
+    "gemini-3.8-flash": {
+      "provider": "google",
+      "category": "chat",
+      "note": "2026-12-31 前官网现行价格（2027-01-01 起调整为 $1.50 / $0.15 / $7.50）",
+      "aliases": [
+        "gemini-3.6-flash"
+      ],
+      "input": 0.75,
+      "cached_input": 0.075,
+      "output": 3.75
+    },
+    "gemini-3.8-flash-lite-tts": {
+      "provider": "google",
+      "category": "audio",
+      "note": "2026-12-31 前官网现行价格（2027-01-01 起调整为 $1.00 / $12.00）",
+      "input": 0.5,
+      "output": 0.0,
+      "audio_output": 6.0
+    },
+    "gemini-3.8-flash-tts": {
+      "provider": "google",
+      "category": "audio",
+      "note": "2026-12-31 前官网现行价格（2027-01-01 起调整为 $1.00 / $18.00）",
+      "input": 0.5,
+      "output": 0.0,
+      "audio_output": 9.0
+    },
+    "gemini-4-carbon": {
+      "provider": "google",
+      "category": "chat",
+      "input": 4.0,
+      "cached_input": 0.2,
+      "output": 20.0
+    },
+    "gemini-4-hydrogen": {
+      "provider": "google",
+      "category": "chat",
+      "input": 1.5,
+      "cached_input": 0.075,
+      "output": 7.5
+    },
+    "gemini-4-live": {
+      "provider": "google",
+      "category": "audio",
+      "aliases": [
+        "gemini-3.8-live",
+        "gemini-3.8-live-extended-thinking",
+        "gemini-3.1-flash-live-preview"
+      ],
+      "input": 0.75,
+      "output": 4.5,
+      "image_input": 1.0,
+      "audio_input": 3.0,
+      "audio_output": 12.0
+    },
+    "gemini-4-live-translate": {
+      "provider": "google",
+      "category": "audio",
+      "aliases": [
+        "gemini-3.5-live-translate-preview"
+      ],
+      "input": 0.0,
+      "output": 0.0,
+      "audio_input": 3.5,
+      "audio_output": 21.0
+    },
+    "gemini-4-neon": {
+      "provider": "google",
+      "category": "chat",
+      "input": 3.0,
+      "cached_input": 0.15,
+      "output": 15.0
+    },
+    "gemini-decision-2": {
+      "provider": "google",
+      "category": "chat",
+      "aliases": [
+        "gemini-decision-1"
+      ],
+      "input": 0.1,
+      "output": 0.0
+    },
+    "gemini-embedding-001": {
+      "provider": "google",
+      "category": "embedding",
+      "input": 0.15,
+      "output": 0.0
+    },
+    "gemini-embedding-2": {
+      "provider": "google",
+      "category": "embedding",
+      "input": 0.2,
+      "output": 0.0,
+      "image_input": 0.45,
+      "audio_input": 6.5
+    },
+    "gemini-live-1": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.75,
+      "cached_input": 0.0375,
+      "output": 4.5,
+      "image_input": 1.0,
+      "audio_input": 3.0,
+      "audio_output": 12.0
+    },
+    "gemini-nano-banana-3": {
+      "provider": "google",
+      "category": "image",
+      "aliases": [
+        "gemini-nano-banana-2.1"
+      ],
+      "input": 1.5,
+      "output": 7.5,
+      "image_output": 30.0
+    },
+    "gemini-omni-1.2-flash": {
+      "provider": "google",
+      "category": "chat",
+      "note": "文本输出 $9.00/1M，视频输出 $12.00/1M",
+      "input": 1.5,
+      "output": 9.0
+    },
+    "gemini-robotics-er-2-preview": {
+      "provider": "google",
+      "category": "chat",
+      "note": "2026-12-31 前官网现行价格（2027-01-01 起调整为 $2.00 / $0.20 / $10.00）",
+      "aliases": [
+        "gemini-robotics-er-2-streaming-preview"
+      ],
+      "input": 1.0,
+      "cached_input": 0.1,
+      "output": 5.0
+    },
+    "gemini-transcribe-1": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.0,
+      "output": 7.5,
+      "audio_input": 1.25
+    },
+    "gemini-transcribe-live-1": {
+      "provider": "google",
+      "category": "audio",
+      "input": 0.0,
+      "output": 15.0,
+      "audio_input": 2.5
+    },
+    "genie-4": {
+      "provider": "google",
+      "category": "chat",
+      "note": "文本输出 $9.00/1M，视频输出（含音频）$17.50/1M",
+      "input": 1.5,
+      "output": 9.0
+    },
+    "gpt-4.1": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 2.0,
+      "cached_input": 0.5,
+      "output": 8.0
+    },
+    "gpt-4.1-mini": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 0.4,
+      "cached_input": 0.1,
+      "output": 1.6
+    },
+    "gpt-4o": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 2.5,
+      "cached_input": 1.25,
+      "output": 10.0
+    },
+    "gpt-4o-mini": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 0.15,
+      "cached_input": 0.075,
+      "output": 0.6
+    },
+    "gpt-4o-mini-transcribe": {
+      "provider": "openai",
+      "category": "audio",
+      "input": 1.25,
+      "output": 5.0,
+      "audio_input": 3.0
+    },
+    "gpt-4o-mini-tts": {
+      "provider": "openai",
+      "category": "audio",
+      "input": 0.6,
+      "output": 0.0,
+      "audio_output": 12.0
+    },
+    "gpt-4o-transcribe": {
+      "provider": "openai",
+      "category": "audio",
+      "aliases": [
+        "gpt-4o-transcribe-diarize"
+      ],
+      "input": 2.5,
+      "output": 10.0,
+      "audio_input": 6.0
+    },
+    "gpt-5.1": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-5-search-api"
+      ],
+      "input": 1.25,
+      "cached_input": 0.125,
+      "output": 10.0
+    },
+    "gpt-5.2": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-5.3-codex"
+      ],
+      "input": 1.75,
+      "cached_input": 0.175,
+      "output": 14.0
+    },
+    "gpt-5.2-pro": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 21.0,
+      "output": 168.0
+    },
+    "gpt-5.4": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 2.5,
+          "cached_input": 0.25,
+          "output": 15.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 5.0,
+          "cached_input": 0.5,
+          "output": 22.5
+        }
+      ]
+    },
+    "gpt-5.4-mini": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 0.75,
+      "cached_input": 0.075,
+      "output": 4.5
+    },
+    "gpt-5.4-nano": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 0.2,
+      "cached_input": 0.02,
+      "output": 1.25
+    },
+    "gpt-5.5": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 5.0,
+          "cached_input": 0.5,
+          "output": 30.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 10.0,
+          "cached_input": 1.0,
+          "output": 45.0
+        }
+      ]
+    },
+    "gpt-5.5-cyber-preview": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 12.5,
+      "cached_input": 1.25,
+      "output": 75.0
+    },
+    "gpt-5.5-pro": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-5.4-pro"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 30.0,
+          "output": 180.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 60.0,
+          "output": 270.0
+        }
+      ]
+    },
+    "gpt-5.6-cyber": {
+      "provider": "openai",
+      "category": "chat",
+      "input": 12.5,
+      "cached_input": 1.25,
+      "cache_write": 15.625,
+      "output": 75.0
+    },
+    "gpt-5.6-luna": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 0.2,
+          "cached_input": 0.02,
+          "cache_write": 0.25,
+          "output": 1.2
+        },
+        {
+          "name": "272k_plus",
+          "input": 0.4,
+          "cached_input": 0.04,
+          "cache_write": 0.5,
+          "output": 1.8
+        }
+      ]
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 5.0,
+          "cached_input": 0.5,
+          "cache_write": 6.25,
+          "output": 30.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 10.0,
+          "cached_input": 1.0,
+          "cache_write": 12.5,
+          "output": 45.0
+        }
+      ]
+    },
+    "gpt-5.6-terra": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 2.0,
+          "cached_input": 0.2,
+          "cache_write": 2.5,
+          "output": 12.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 4.0,
+          "cached_input": 0.4,
+          "cache_write": 5.0,
+          "output": 18.0
+        }
+      ]
+    },
+    "gpt-6-astra": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6-rosalind"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 10.0,
+          "cached_input": 1.0,
+          "cache_write": 12.5,
+          "output": 50.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 20.0,
+          "cached_input": 2.0,
+          "cache_write": 25.0,
+          "output": 75.0
+        }
+      ]
+    },
+    "gpt-6-astra-law": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 10.0,
+          "cached_input": 1.0,
+          "output": 50.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 20.0,
+          "cached_input": 2.0,
+          "output": 75.0
+        }
+      ]
+    },
+    "gpt-6-cyber": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 20.0,
+          "cached_input": 2.0,
+          "cache_write": 25.0,
+          "output": 100.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 40.0,
+          "cached_input": 4.0,
+          "cache_write": 50.0,
+          "output": 150.0
+        }
+      ]
+    },
+    "gpt-6-luna": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6-luna-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 0.1,
+          "cached_input": 0.01,
+          "cache_write": 0.125,
+          "output": 0.5
+        },
+        {
+          "name": "272k_plus",
+          "input": 0.2,
+          "cached_input": 0.02,
+          "cache_write": 0.25,
+          "output": 0.75
+        }
+      ]
+    },
+    "gpt-6-sol": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 2.0,
+          "cached_input": 0.2,
+          "cache_write": 2.5,
+          "output": 10.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 4.0,
+          "cached_input": 0.4,
+          "cache_write": 5.0,
+          "output": 15.0
+        }
+      ]
+    },
+    "gpt-6.1-sol-healthcare": {
+      "provider": "openai",
+      "category": "chat",
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 2.0,
+          "cached_input": 0.1,
+          "output": 10.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 4.0,
+          "cached_input": 0.2,
+          "output": 15.0
+        }
+      ]
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6.1-terra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 1.0,
+          "cached_input": 0.05,
+          "cache_write": 1.25,
+          "output": 5.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 2.0,
+          "cached_input": 0.1,
+          "cache_write": 2.5,
+          "output": 7.5
+        }
+      ]
+    },
+    "gpt-6.2-astra": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6.2-astra-law",
+        "gpt-6.2-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 8.0,
+          "cached_input": 0.4,
+          "cache_write": 10.0,
+          "output": 40.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 16.0,
+          "cached_input": 0.8,
+          "cache_write": 20.0,
+          "output": 60.0
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-6.1-sol",
+        "gpt-6.2-sol-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 2.0,
+          "cached_input": 0.1,
+          "cache_write": 2.5,
+          "output": 10.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 4.0,
+          "cached_input": 0.2,
+          "cache_write": 5.0,
+          "output": 15.0
+        }
+      ]
+    },
+    "gpt-6.3-astra": {
+      "provider": "openai",
+      "category": "chat",
+      "note": "官网 Standard 费率（含 30m cache write；≤272K 短上下文，>272K 长上下文）",
+      "aliases": [
+        "gpt-6.3-astra-healthcare"
+      ],
+      "tiers": [
+        {
+          "name": "0_272k",
+          "max_len": 272000,
+          "input": 8.0,
+          "cached_input": 0.4,
+          "cache_write": 10.0,
+          "output": 40.0
+        },
+        {
+          "name": "272k_plus",
+          "input": 16.0,
+          "cached_input": 0.8,
+          "cache_write": 20.0,
+          "output": 60.0
+        }
+      ]
+    },
+    "gpt-audio-1.5": {
+      "provider": "openai",
+      "category": "audio",
+      "aliases": [
+        "gpt-audio"
+      ],
+      "input": 2.5,
+      "output": 10.0,
+      "audio_input": 32.0,
+      "audio_output": 64.0
+    },
+    "gpt-audio-mini": {
+      "provider": "openai",
+      "category": "audio",
+      "input": 0.6,
+      "output": 2.4,
+      "audio_input": 10.0,
+      "audio_output": 20.0
+    },
+    "gpt-image-2.6-sunburst": {
+      "provider": "openai",
+      "category": "image",
+      "note": "官网标准价：文本输入 $5/1M (缓存 $1.25)，图片输入 $8/1M，图片输出 $30/1M",
+      "aliases": [
+        "gpt-image-2.6-flare",
+        "gpt-image-2.5-sunburst",
+        "gpt-image-2.5-flare",
+        "gpt-image-2"
+      ],
+      "input": 5.0,
+      "cached_input": 1.25,
+      "output": 0.0,
+      "image_input": 8.0,
+      "image_output": 30.0
+    },
+    "gpt-realtime-1.5": {
+      "provider": "openai",
+      "category": "audio",
+      "aliases": [
+        "gpt-realtime"
+      ],
+      "input": 4.0,
+      "cached_input": 0.4,
+      "output": 16.0,
+      "image_input": 5.0,
+      "audio_input": 32.0,
+      "audio_output": 64.0
+    },
+    "gpt-realtime-2.1": {
+      "provider": "openai",
+      "category": "audio",
+      "note": "官网多模态拆分：Text $4/$24 (缓存 $0.4)，Image 输入 $5，Audio $32/$64",
+      "aliases": [
+        "gpt-realtime-2"
+      ],
+      "input": 4.0,
+      "cached_input": 0.4,
+      "output": 24.0,
+      "image_input": 5.0,
+      "audio_input": 32.0,
+      "audio_output": 64.0
+    },
+    "gpt-realtime-2.1-mini": {
+      "provider": "openai",
+      "category": "audio",
+      "aliases": [
+        "gpt-realtime-mini"
+      ],
+      "input": 0.6,
+      "cached_input": 0.06,
+      "output": 2.4,
+      "image_input": 0.8,
+      "audio_input": 10.0,
+      "audio_output": 20.0
+    },
+    "gpt-rosalind-research": {
+      "provider": "openai",
+      "category": "chat",
+      "aliases": [
+        "gpt-rosalind-discovery"
+      ],
+      "input": 5.0,
+      "cached_input": 0.5,
+      "output": 25.0
+    },
+    "grok-4.3": {
+      "provider": "xai",
+      "category": "chat",
+      "aliases": [
+        "grok-4.3-latest",
+        "grok-4.20-multi-agent-0309",
+        "grok-4.20-0309-reasoning",
+        "grok-4.20-0309-non-reasoning"
+      ],
+      "tiers": [
+        {
+          "name": "0_200k",
+          "max_len": 200000,
+          "input": 1.25,
+          "cached_input": 0.2,
+          "output": 2.5
+        },
+        {
+          "name": "200k_plus",
+          "input": 2.5,
+          "cached_input": 0.4,
+          "output": 5.0
+        }
+      ]
+    },
+    "grok-4.5": {
+      "provider": "xai",
+      "category": "chat",
+      "aliases": [
+        "grok-4.5-latest"
+      ],
+      "tiers": [
+        {
+          "name": "0_200k",
+          "max_len": 200000,
+          "input": 2.0,
+          "cached_input": 0.3,
+          "output": 6.0
+        },
+        {
+          "name": "200k_plus",
+          "input": 4.0,
+          "cached_input": 0.6,
+          "output": 12.0
+        }
+      ]
+    },
+    "grok-4.7": {
+      "provider": "xai",
+      "category": "chat",
+      "aliases": [
+        "grok-4.7-latest",
+        "grok-4.6",
+        "grok-4.6-latest"
+      ],
+      "tiers": [
+        {
+          "name": "0_200k",
+          "max_len": 200000,
+          "input": 2.0,
+          "cached_input": 0.5,
+          "output": 6.0
+        },
+        {
+          "name": "200k_plus",
+          "input": 4.0,
+          "cached_input": 1.0,
+          "output": 12.0
+        }
+      ]
+    },
+    "grok-imagine-image": {
+      "provider": "xai",
+      "category": "image",
+      "note": "官网标准价 $0.02 / image",
+      "fixed": 0.02,
+      "per_image": true
+    },
+    "grok-imagine-image-2.0": {
+      "provider": "xai",
+      "category": "image",
+      "note": "官网标准价 $0.04 / image",
+      "fixed": 0.04,
+      "per_image": true
+    },
+    "grok-imagine-video": {
+      "provider": "xai",
+      "category": "video",
+      "note": "官网标准价 $0.050 / sec（审核拦截不计费）",
+      "expr": "moderated == true ? tier(\"moderated\", seconds * 0) : tier(\"base\", seconds * 0.05)"
+    },
+    "grok-imagine-video-1.5": {
+      "provider": "xai",
+      "category": "video",
+      "note": "官网标准价 $0.080 / sec（审核拦截不计费）",
+      "expr": "moderated == true ? tier(\"moderated\", seconds * 0) : tier(\"base\", seconds * 0.08)"
+    },
+    "grok-imagine-video-1.5-lite": {
+      "provider": "xai",
+      "category": "video",
+      "note": "官网标准价 $0.020 / sec（审核拦截不计费）",
+      "expr": "moderated == true ? tier(\"moderated\", seconds * 0) : tier(\"base\", seconds * 0.02)"
+    },
+    "hydra-1-flash": {
+      "provider": "perplexity",
+      "category": "chat",
+      "note": "Perplexity Hydra 1 Flash 官方定价",
+      "aliases": [
+        "perplexity/hydra-1-flash"
+      ],
+      "input": 0.15,
+      "cached_input": 0.03,
+      "output": 0.5
+    },
+    "lyria-3-clip-preview": {
+      "provider": "google",
+      "category": "audio",
+      "note": "Lyria 3 Clip Preview (30s) $0.04/首",
+      "fixed": 0.04
+    },
+    "lyria-3.5": {
+      "provider": "google",
+      "category": "audio",
+      "note": "Lyria 3.5 / 3 Pro (Full Song) $0.08/首",
+      "aliases": [
+        "lyria-3-pro-preview"
+      ],
+      "fixed": 0.08
+    },
+    "lyria-4": {
+      "provider": "google",
+      "category": "audio",
+      "note": "Lyria 4 (Full Song) $0.10/首",
+      "fixed": 0.1
+    },
+    "magistral-medium": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "magistral-medium-latest"
+      ],
+      "input": 2.0,
+      "output": 5.0
+    },
+    "magistral-small": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "magistral-small-latest"
+      ],
+      "input": 0.5,
+      "output": 1.5
+    },
+    "ministral-14b-latest": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "ministral-14b-2512",
+        "ministral-3-14b-25-12"
+      ],
+      "input": 0.2,
+      "output": 0.2
+    },
+    "ministral-3b-latest": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "ministral-3b-2512",
+        "ministral-3-3b-25-12"
+      ],
+      "input": 0.1,
+      "output": 0.1
+    },
+    "ministral-8b-latest": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "ministral-8b-2512",
+        "ministral-3-8b-25-12"
+      ],
+      "input": 0.15,
+      "output": 0.15
+    },
+    "mistral-embed": {
+      "provider": "mistral",
+      "category": "embedding",
+      "aliases": [
+        "mistral-embed-2312"
+      ],
+      "input": 0.1,
+      "output": 0.0
+    },
+    "mistral-large-latest": {
+      "provider": "mistral",
+      "category": "chat",
+      "note": "Mistral Large 4 官网美元标价",
+      "aliases": [
+        "mistral-large-4",
+        "mistral-large-4-0"
+      ],
+      "input": 0.7,
+      "cached_input": 0.07,
+      "output": 2.1
+    },
+    "mistral-small-latest": {
+      "provider": "mistral",
+      "category": "chat",
+      "note": "Mistral Small 4 官网美元标价",
+      "aliases": [
+        "mistral-small-2603",
+        "mistral-small-4-0-26-03"
+      ],
+      "input": 0.15,
+      "output": 0.6
+    },
+    "open-mistral-7b": {
+      "provider": "mistral",
+      "category": "chat",
+      "aliases": [
+        "mistral-7b"
+      ],
+      "input": 0.25,
+      "output": 0.25
+    },
+    "pplx-decider-flash-v1.3": {
+      "provider": "perplexity",
+      "category": "chat",
+      "aliases": [
+        "pplx-decider-flash-latest",
+        "pplx-decider-flash-v1.2"
+      ],
+      "input": 0.01,
+      "output": 0.0
+    },
+    "pplx-decider-v1.3": {
+      "provider": "perplexity",
+      "category": "chat",
+      "aliases": [
+        "pplx-decider-latest",
+        "pplx-decider-v1.2",
+        "guardian-1-decider",
+        "guardian-decider-latest"
+      ],
+      "input": 0.02,
+      "output": 0.0
+    },
+    "pplx-embed-context-v1-0.6b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.008,
+      "output": 0.0
+    },
+    "pplx-embed-context-v1-4b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.05,
+      "output": 0.0
+    },
+    "pplx-embed-v1-0.6b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.004,
+      "output": 0.0
+    },
+    "pplx-embed-v1-4b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.03,
+      "output": 0.0
+    },
+    "pplx-embed-v2-context-0.6b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.02,
+      "output": 0.0,
+      "image_input": 0.4
+    },
+    "pplx-embed-v2-context-9b": {
+      "provider": "perplexity",
+      "category": "embedding",
+      "input": 0.12,
+      "output": 0.0,
+      "image_input": 0.42
+    },
+    "sonar": {
+      "provider": "perplexity",
+      "category": "chat",
+      "note": "Perplexity Sonar 官方定价（工具调用费另计）",
+      "aliases": [
+        "perplexity/sonar"
+      ],
+      "input": 0.25,
+      "cached_input": 0.0625,
+      "output": 2.5
+    },
+    "text-embedding-3-large": {
+      "provider": "openai",
+      "category": "embedding",
+      "input": 0.13,
+      "output": 0.0
+    },
+    "text-embedding-3-small": {
+      "provider": "openai",
+      "category": "embedding",
+      "input": 0.02,
+      "output": 0.0
+    },
+    "text-embedding-ada-002": {
+      "provider": "openai",
+      "category": "embedding",
+      "input": 0.1,
+      "output": 0.0
+    }
+  }
+}

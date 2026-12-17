@@ -1,0 +1,243 @@
+provider: volcengine
+label: 火山方舟 (豆包 Doubao / Seedance / Seedream)
+currency: CNY
+pricing_url: https://www.volcengine.com/docs/82379/1099320
+
+models:
+  # ==================== 豆包大语言与多模态推理模型 (在线推理常规价) ====================
+  doubao-seed-evolving:
+    category: chat
+    input: 3.0
+    cached_input: 0.15
+    audio_input: 45.0
+    output: 15.0
+    note: "Doubao-Seed-Evolving 最新演进模型（1M 上下文，非音频输入 3.0/缓存 0.15，音频输入 45.0，输出 15.0 元）"
+
+  doubao-seed-2-2-turbo:
+    category: chat
+    aliases:
+      - doubao-seed-2.2-turbo
+      - doubao-seed-2-2-turbo-261215
+      - coze-2-2-turbo
+      - coze-2.2-turbo
+      - coze-2-2-turbo-261215
+    input: 3.0
+    cached_input: 0.15
+    audio_input: 45.0
+    output: 15.0
+    note: "Doubao-Seed-2.2-turbo / Coze-2.2-turbo 多模态高速模型（1M 上下文）"
+
+  doubao-seed-2-1-pro:
+    category: chat
+    aliases:
+      - doubao-seed-2.1-pro
+    input: 6.0
+    cached_input: 1.2
+    output: 30.0
+    note: "Doubao-Seed-2.1-pro 深度推理旗舰模型（1M 上下文）"
+
+  doubao-seed-2-1-lite:
+    category: chat
+    aliases:
+      - doubao-seed-2.1-lite
+    input: 0.8
+    cached_input: 0.16
+    audio_input: 12.0
+    output: 2.7
+    note: "Doubao-Seed-2.1-lite 轻量全模态模型（1M 上下文）"
+
+  doubao-seed-2-1-turbo:
+    category: chat
+    aliases:
+      - doubao-seed-2.1-turbo
+    input: 3.0
+    cached_input: 0.6
+    output: 15.0
+    note: "Doubao-Seed-2.1-turbo 高速推理模型（256K 上下文）"
+
+  doubao-seed-2-0-pro:
+    category: chat
+    aliases:
+      - doubao-seed-2.0-pro
+    note: "Doubao-Seed-2.0-pro 三档上下文阶梯单价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 3.2
+        cached_input: 0.64
+        output: 16.0
+      - name: 32k_128k
+        max_len: 128000
+        input: 4.8
+        cached_input: 0.96
+        output: 24.0
+      - name: 128k_256k
+        input: 9.6
+        cached_input: 1.92
+        output: 48.0
+
+  doubao-seed-2-0-lite:
+    category: chat
+    aliases:
+      - doubao-seed-2.0-lite
+    note: "Doubao-Seed-2.0-lite 三档上下文阶梯单价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 0.6
+        cached_input: 0.12
+        audio_input: 9.0
+        output: 3.6
+      - name: 32k_128k
+        max_len: 128000
+        input: 0.9
+        cached_input: 0.18
+        audio_input: 13.5
+        output: 5.4
+      - name: 128k_256k
+        input: 1.8
+        cached_input: 0.36
+        audio_input: 27.0
+        output: 10.8
+
+  doubao-seed-2-0-mini:
+    category: chat
+    aliases:
+      - doubao-seed-2.0-mini
+    note: "Doubao-Seed-2.0-mini 三档上下文阶梯单价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 0.2
+        cached_input: 0.04
+        audio_input: 3.0
+        output: 2.0
+      - name: 32k_128k
+        max_len: 128000
+        input: 0.4
+        cached_input: 0.08
+        audio_input: 6.0
+        output: 4.0
+      - name: 128k_256k
+        input: 0.8
+        cached_input: 0.16
+        audio_input: 12.0
+        output: 8.0
+
+  doubao-seed-character:
+    category: chat
+    note: "Doubao-Seed-Character 角色扮演两档上下文阶梯单价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 0.8
+        cached_input: 0.16
+        output: 2.0
+      - name: 32k_128k
+        input: 1.2
+        cached_input: 0.16
+        output: 6.0
+
+  doubao-seed-translation:
+    category: chat
+    input: 1.2
+    output: 3.6
+    note: "Doubao-Seed-Translation 机器翻译模型在线推理单价"
+
+  # ==================== 向量模型 ====================
+  doubao-embedding-vision:
+    category: embedding
+    aliases:
+      - doubao-embedding-vision-251215
+      - doubao-embedding-vision-250615
+    input: 0.7
+    image_input: 1.8
+    output: 0.0
+    note: "Doubao-Embedding-Vision 多模态向量模型（文本 0.70元/M，图片 1.80元/M）"
+
+  doubao-embedding-large:
+    category: embedding
+    aliases:
+      - doubao-embedding-large-text-240915
+    input: 0.7
+    output: 0.0
+    note: "Doubao-Embedding-Large 文本向量模型 0.70元/百万Tokens"
+
+  doubao-embedding:
+    category: embedding
+    input: 0.5
+    output: 0.0
+    note: "Doubao-Embedding 通用文本向量模型 0.50元/百万Tokens"
+
+  # ==================== 豆包 Seedance 视频生成插件模型 (对齐 doubao 插件 UsageProfiles) ====================
+  doubao-seedance-2-5-260628:
+    category: video
+    aliases:
+      - doubao-seedance-2.5
+    expr: 'resolution == "1080p" && video_input == "none" ? tier("1080p_none", tokens * 77 / 1000000) : resolution == "1080p" ? tier("1080p_video", tokens * 46 / 1000000) : video_input == "none" ? tier("none", tokens * 70 / 1000000) : tier("base", tokens * 42 / 1000000)'
+    note: "Doubao-Seedance-2.5 官方单价：480p/720p 无视频 70元/M、含视频 42元/M；1080p 无视频 77元/M、含视频 46元/M（4K 档为 31/19元/M）"
+
+  doubao-seedance-2-5-flash:
+    category: video
+    aliases:
+      - doubao-seedance-2.5-flash
+    expr: 'video_input == "none" ? tier("none", tokens * 46 / 1000000) : tier("base", tokens * 28 / 1000000)'
+    note: "Doubao-Seedance-2.5-flash 官方单价：480p/720p 无视频 46元/M，含视频 28元/M"
+
+  doubao-seedance-2-0-260128:
+    category: video
+    aliases:
+      - doubao-seedance-2.0
+    expr: 'resolution == "1080p" && video_input == "none" ? tier("1080p_none", tokens * 51 / 1000000) : resolution == "1080p" ? tier("1080p_video", tokens * 31 / 1000000) : resolution == "4k" && video_input == "none" ? tier("4k_none", tokens * 26 / 1000000) : resolution == "4k" ? tier("4k_video", tokens * 16 / 1000000) : video_input == "none" ? tier("none", tokens * 46 / 1000000) : tier("base", tokens * 28 / 1000000)'
+    note: "Doubao-Seedance-2.0 官方单价：480p/720p 46/28元/M，1080p 51/31元/M，4K 26/16元/M"
+
+  doubao-seedance-2-0-fast-260128:
+    category: video
+    aliases:
+      - doubao-seedance-2.0-fast
+    expr: 'video_input == "none" ? tier("none", tokens * 37 / 1000000) : tier("base", tokens * 22 / 1000000)'
+    note: "Doubao-Seedance-2.0-fast 官方单价：480p/720p 无视频 37元/M，含视频 22元/M"
+
+  doubao-seedance-2-0-mini-260615:
+    category: video
+    aliases:
+      - doubao-seedance-2.0-mini
+    expr: 'video_input == "none" ? tier("none", tokens * 23 / 1000000) : tier("base", tokens * 14 / 1000000)'
+    note: "Doubao-Seedance-2.0-mini 官方单价：480p/720p 无视频 23元/M，含视频 14元/M"
+
+  # ==================== 豆包 Seedream 图像生成插件模型 (对齐 doubao 插件 UsageProfiles) ====================
+  doubao-seedream-5-5-261028:
+    category: image
+    aliases:
+      - doubao-seedream-5.5
+    expr: 'tier("base", images_up_to_1_5k * 0.13 + images_above_1_5k * 0.23 + input_images * 0.05)'
+    note: "Doubao-Seedream-5.5 官方单价：输入图 0.05元/张，P≤2.61M (≤1.5K) 0.13元/张，2.61M<P≤4.63M (2K) 0.23元/张（4.63M<P≤8.30M 为 0.52元/张）"
+
+  doubao-seedream-5-0-pro-260628:
+    category: image
+    aliases:
+      - doubao-seedream-5.0-pro
+    expr: 'layer_decomposition == true ? tier("layer", images_up_to_1_5k * 0.15 + images_above_1_5k * 0.3 + max(0, input_images - 1) * 0.02) : tier("base", images_up_to_1_5k * 0.3 + images_above_1_5k * 0.6 + max(0, input_images - 1) * 0.02)'
+    note: "Doubao-Seedream-5.0-pro 官方单价：输入图首张免费、第2张起 0.02元/张；单图 ≤2.61M 0.30元/张、>2.61M 0.60元/张；图层拆分减半 (0.15 / 0.30元/张)"
+
+  doubao-seedream-5-0-flash-260915:
+    category: image
+    aliases:
+      - doubao-seedream-5.0-flash
+    expr: 'tier("base", images_up_to_1_5k * 0.12 + images_above_1_5k * 0.12)'
+    note: "Doubao-Seedream-5.0-flash 官方单价：输入图免费，输出图 0.12元/张"
+
+  doubao-seedream-4-0-250828:
+    category: image
+    aliases:
+      - doubao-seedream-4.0
+    expr: 'tier("base", images_up_to_1_5k * 0.2 + images_above_1_5k * 0.2)'
+    note: "Doubao-Seedream-4.0 官方单价：输入图免费，输出图 0.20元/张"
+
+  # ==================== 豆包音频生成模型 ====================
+  doubao-seed-audio-1.5:
+    category: audio
+    aliases:
+      - doubao-seed-audio-1-5
+    expr: 'tier("base", seconds / 60)'
+    note: "Doubao-Seed-Audio-1.5 文生音频/无视频参考官方单价 1.00元/分钟（按实际输出秒数精确折算）"

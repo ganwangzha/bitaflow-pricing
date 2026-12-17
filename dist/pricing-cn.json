@@ -1,0 +1,2183 @@
+{
+  "schema_version": 1,
+  "currency": "CNY",
+  "updated_at": "2026-12-17",
+  "providers": {
+    "baidu": {
+      "label": "百度智能云千帆 (文心 ERNIE)",
+      "pricing_url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+    },
+    "deepseek": {
+      "label": "DeepSeek 深度求索",
+      "pricing_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
+    },
+    "minimax": {
+      "label": "MiniMax 稀宇科技 & 海螺视频 (Hailuo)",
+      "pricing_url": "https://platform.minimaxi.com/docs/pricing/overview.md"
+    },
+    "moonshot": {
+      "label": "月之暗面 Moonshot (Kimi)",
+      "pricing_url": "https://platform.moonshot.cn/docs/pricing/chat"
+    },
+    "qwen": {
+      "label": "阿里云百炼 (通义千问 / 通义万相)",
+      "pricing_url": "https://help.aliyun.com/zh/model-studio/billing-for-model-studio"
+    },
+    "tencent": {
+      "label": "腾讯混元大模型 (TokenHub / Hunyuan)",
+      "pricing_url": "https://cloud.tencent.com/document/product/1823/130055"
+    },
+    "vidu": {
+      "label": "生数科技 Vidu Video",
+      "pricing_url": "https://platform.vidu.cn/docs/overview/pricing"
+    },
+    "volcengine": {
+      "label": "火山方舟 (豆包 Doubao / Seedance / Seedream)",
+      "pricing_url": "https://www.volcengine.com/docs/82379/1099320"
+    },
+    "yi": {
+      "label": "零一万物 (Yi)",
+      "pricing_url": "https://platform.lingyiwanwu.com/docs"
+    },
+    "zhipu": {
+      "label": "智谱清言 (BigModel GLM)",
+      "pricing_url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+    }
+  },
+  "models": {
+    "H3-Image-Context-IR": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "H3-Image-Context-IR Prompt 增强接口 15元/百万Tokens",
+      "input": 15.0,
+      "output": 0.0
+    },
+    "MiniMax-H3": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-H3 官方单价：768P 输出与输入视频均为 0.50元/秒，2K 均为 0.80元/秒；输入图片前 5 张免费，超出部分 0.20元/张",
+      "expr": "resolution == \"768P\" ? tier(\"768P\", seconds * 0.5 + input_video_seconds * 0.5 + max(0, input_images - 5) * 0.2) : tier(\"2K\", seconds * 0.8 + input_video_seconds * 0.8 + max(0, input_images - 5) * 0.2)"
+    },
+    "MiniMax-H3-Context-IR": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-H3-Context-IR 视频上下文增强接口官方单价",
+      "input": 5.8,
+      "output": 23.0
+    },
+    "MiniMax-H3-Highspeed": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-H3-Highspeed 官方单价：480P 0.26元/秒，768P 0.40元/秒；输入图片前 5 张免费，超出 0.20元/张",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.26 + input_video_seconds * 0.26 + max(0, input_images - 5) * 0.2) : tier(\"768P\", seconds * 0.4 + input_video_seconds * 0.4 + max(0, input_images - 5) * 0.2)"
+    },
+    "MiniMax-H3-Image": {
+      "provider": "minimax",
+      "category": "image",
+      "note": "MiniMax-H3-Image 标准版按 Token 计费：文本输入 15元/M，图片输入 10元/M，图片输出 25元/M",
+      "input": 15.0,
+      "output": 0.0,
+      "image_input": 10.0,
+      "image_output": 25.0
+    },
+    "MiniMax-H3-Image-Highspeed": {
+      "provider": "minimax",
+      "category": "image",
+      "note": "MiniMax-H3-Image-Highspeed 极速版按 Token 计费：文本输入 15元/M，图片输入 20元/M，图片输出 50元/M",
+      "input": 15.0,
+      "output": 0.0,
+      "image_input": 20.0,
+      "image_output": 50.0
+    },
+    "MiniMax-H3-Lite": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-H3-Lite 官方单价：480P 0.16元/秒，768P 0.26元/秒；输入图片前 5 张免费，超出 0.13元/张",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.16 + input_video_seconds * 0.16 + max(0, input_images - 5) * 0.13) : tier(\"768P\", seconds * 0.26 + input_video_seconds * 0.26 + max(0, input_images - 5) * 0.13)"
+    },
+    "MiniMax-H3-Max": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-H3-Max 官方单价：480P 输出 0.33元/秒+输入视频 0.37元/秒，768P 输出 0.50元/秒+输入视频 0.97元/秒；输入图片前 2 张免费，超出部分 0.50元/张",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.33 + input_video_seconds * 0.37 + max(0, input_images - 2) * 0.5) : tier(\"768P\", seconds * 0.5 + input_video_seconds * 0.97 + max(0, input_images - 2) * 0.5)"
+    },
+    "MiniMax-H3-Regeneration": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-H3 视频再生成 (768P -> 2K)：输出与输入视频 0.30元/秒，超额输入图片 0.15元/张",
+      "expr": "tier(\"768P_2K\", seconds * 0.3 + input_video_seconds * 0.3 + max(0, input_images - 5) * 0.15)"
+    },
+    "MiniMax-Hailuo-02": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-Hailuo-02 官方按条定价：512P 6s=0.60元/10s=1.00元，768P 6s=2.00元/10s=4.00元，1080P 6s=3.50元",
+      "expr": "resolution == \"512P\" ? tier(\"512P\", seconds * 0.1) : resolution == \"768P\" && seconds <= 6 ? tier(\"768P_6s\", 2) : resolution == \"768P\" ? tier(\"768P_10s\", 4) : tier(\"1080P_6s\", 3.5)"
+    },
+    "MiniMax-Hailuo-2.3": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-Hailuo-2.3 官方按条定价：768P 6s=2.00元、10s=4.00元，1080P 6s=3.50元",
+      "expr": "resolution == \"768P\" && seconds <= 6 ? tier(\"768P_6s\", 2) : resolution == \"768P\" ? tier(\"768P_10s\", 4) : tier(\"1080P_6s\", 3.5)"
+    },
+    "MiniMax-Hailuo-2.3-Fast": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "MiniMax-Hailuo-2.3-Fast 官方单价：768P 6s=1.35元/10s=2.25元 (0.225元/秒)，1080P 6s=2.31元 (0.385元/秒)",
+      "expr": "resolution == \"768P\" ? tier(\"768P\", seconds * 0.225) : tier(\"base\", seconds * 0.385)"
+    },
+    "MiniMax-Internal-Model": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-Internal-Model 官方单价",
+      "input": 5.0,
+      "cached_input": 0.3,
+      "output": 20.0
+    },
+    "MiniMax-M3": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-M3 标准服务两档上下文官方单价（永久五折后实收标价）",
+      "tiers": [
+        {
+          "name": "0_512k",
+          "max_len": 512000,
+          "input": 2.1,
+          "cached_input": 0.42,
+          "output": 8.4
+        },
+        {
+          "name": "512k_plus",
+          "input": 4.2,
+          "cached_input": 0.84,
+          "output": 16.8
+        }
+      ]
+    },
+    "MiniMax-M3.1-Flash": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-M3.1-Flash 极速轻量语言模型官方单价",
+      "input": 1.0,
+      "cached_input": 0.1,
+      "output": 4.0
+    },
+    "MiniMax-M4": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-M4 旗舰语言模型官方单价",
+      "input": 5.0,
+      "cached_input": 0.3,
+      "output": 20.0
+    },
+    "MiniMax-M4-Highspeed": {
+      "provider": "minimax",
+      "category": "chat",
+      "note": "MiniMax-M4-Highspeed 高速旗舰语言模型官方单价",
+      "input": 10.0,
+      "cached_input": 0.6,
+      "output": 40.0
+    },
+    "S2V-01": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "海螺 S2V-01 主体参考视频官方单价：720P 6s = 4.50元 (0.75元/秒)",
+      "expr": "tier(\"base\", seconds * 0.75)"
+    },
+    "T2V-01-Director": {
+      "provider": "hailuo",
+      "category": "video",
+      "note": "海螺 T2V-01 / I2V-01 系列官方单价：720P 6s = 3.00元 (0.50元/秒)",
+      "aliases": [
+        "T2V-01",
+        "I2V-01-Director",
+        "I2V-01-live",
+        "I2V-01"
+      ],
+      "expr": "tier(\"base\", seconds * 0.5)"
+    },
+    "bce-reranker-base": {
+      "provider": "baidu",
+      "category": "rerank",
+      "note": "千帆托管 bce-reranker-base 文本重排序官方单价",
+      "input": 0.5,
+      "output": 0.0
+    },
+    "bge-large-zh": {
+      "provider": "baidu",
+      "category": "embedding",
+      "note": "千帆托管 bge-large-zh / bge-large-en / tao-8k 文本向量官方单价",
+      "aliases": [
+        "bge-large-en",
+        "tao-8k"
+      ],
+      "input": 0.5,
+      "output": 0.0
+    },
+    "codegeex-4": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "CodeGeeX-4 代码生成模型 (128K)",
+      "input": 0.1,
+      "output": 0.1
+    },
+    "cogvideox-2": {
+      "provider": "zhipu",
+      "category": "video",
+      "note": "CogVideoX-2 视频生成官方单价 0.50元/次",
+      "fixed": 0.5
+    },
+    "cogvideox-3": {
+      "provider": "zhipu",
+      "category": "video",
+      "note": "CogVideoX-3 视频生成官方单价 1.00元/次",
+      "fixed": 1.0
+    },
+    "cogvideox-flash": {
+      "provider": "zhipu",
+      "category": "video",
+      "note": "CogVideoX-Flash 官方免费视频生成模型",
+      "fixed": 0.0
+    },
+    "cogview-3-flash": {
+      "provider": "zhipu",
+      "category": "image",
+      "note": "CogView-3-Flash 官方免费图像生成模型",
+      "fixed": 0.0,
+      "per_image": true
+    },
+    "cogview-4": {
+      "provider": "zhipu",
+      "category": "image",
+      "note": "CogView-4 图像生成官方单价 0.06元/次",
+      "fixed": 0.06,
+      "per_image": true
+    },
+    "deepseek-flash": {
+      "provider": "deepseek",
+      "category": "chat",
+      "note": "DeepSeek-V4.1-Flash-1214 官方标价（北京时间工作日 09:00-12:00、14:00-18:00 高峰，其余时段及周末/法定节假日 5 折）",
+      "aliases": [
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp",
+        "deepseek-v4.1-flash-1214"
+      ],
+      "input": 2.0,
+      "cached_input": 0.04,
+      "output": 8.0,
+      "time_rule": {
+        "calendar_mode": "workday",
+        "window_kind": "peak_windows",
+        "windows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ],
+        "off_peak_ratio": 0.5
+      }
+    },
+    "deepseek-v4-pro": {
+      "provider": "deepseek",
+      "category": "chat",
+      "note": "DeepSeek-V4-Pro-0813 官方标价（北京时间工作日 09:00-12:00、14:00-18:00 高峰，其余时段及周末/法定节假日 5 折）",
+      "aliases": [
+        "deepseek-v4-pro-0813"
+      ],
+      "input": 9.0,
+      "cached_input": 0.3,
+      "output": 27.0,
+      "time_rule": {
+        "calendar_mode": "workday",
+        "window_kind": "peak_windows",
+        "windows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ],
+        "off_peak_ratio": 0.5
+      }
+    },
+    "doubao-embedding": {
+      "provider": "volcengine",
+      "category": "embedding",
+      "note": "Doubao-Embedding 通用文本向量模型 0.50元/百万Tokens",
+      "input": 0.5,
+      "output": 0.0
+    },
+    "doubao-embedding-large": {
+      "provider": "volcengine",
+      "category": "embedding",
+      "note": "Doubao-Embedding-Large 文本向量模型 0.70元/百万Tokens",
+      "aliases": [
+        "doubao-embedding-large-text-240915"
+      ],
+      "input": 0.7,
+      "output": 0.0
+    },
+    "doubao-embedding-vision": {
+      "provider": "volcengine",
+      "category": "embedding",
+      "note": "Doubao-Embedding-Vision 多模态向量模型（文本 0.70元/M，图片 1.80元/M）",
+      "aliases": [
+        "doubao-embedding-vision-251215",
+        "doubao-embedding-vision-250615"
+      ],
+      "input": 0.7,
+      "output": 0.0,
+      "image_input": 1.8
+    },
+    "doubao-seed-2-0-lite": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.0-lite 三档上下文阶梯单价",
+      "aliases": [
+        "doubao-seed-2.0-lite"
+      ],
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 0.6,
+          "cached_input": 0.12,
+          "output": 3.6,
+          "audio_input": 9.0
+        },
+        {
+          "name": "32k_128k",
+          "max_len": 128000,
+          "input": 0.9,
+          "cached_input": 0.18,
+          "output": 5.4,
+          "audio_input": 13.5
+        },
+        {
+          "name": "128k_256k",
+          "input": 1.8,
+          "cached_input": 0.36,
+          "output": 10.8,
+          "audio_input": 27.0
+        }
+      ]
+    },
+    "doubao-seed-2-0-mini": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.0-mini 三档上下文阶梯单价",
+      "aliases": [
+        "doubao-seed-2.0-mini"
+      ],
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 0.2,
+          "cached_input": 0.04,
+          "output": 2.0,
+          "audio_input": 3.0
+        },
+        {
+          "name": "32k_128k",
+          "max_len": 128000,
+          "input": 0.4,
+          "cached_input": 0.08,
+          "output": 4.0,
+          "audio_input": 6.0
+        },
+        {
+          "name": "128k_256k",
+          "input": 0.8,
+          "cached_input": 0.16,
+          "output": 8.0,
+          "audio_input": 12.0
+        }
+      ]
+    },
+    "doubao-seed-2-0-pro": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.0-pro 三档上下文阶梯单价",
+      "aliases": [
+        "doubao-seed-2.0-pro"
+      ],
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 3.2,
+          "cached_input": 0.64,
+          "output": 16.0
+        },
+        {
+          "name": "32k_128k",
+          "max_len": 128000,
+          "input": 4.8,
+          "cached_input": 0.96,
+          "output": 24.0
+        },
+        {
+          "name": "128k_256k",
+          "input": 9.6,
+          "cached_input": 1.92,
+          "output": 48.0
+        }
+      ]
+    },
+    "doubao-seed-2-1-lite": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.1-lite 轻量全模态模型（1M 上下文）",
+      "aliases": [
+        "doubao-seed-2.1-lite"
+      ],
+      "input": 0.8,
+      "cached_input": 0.16,
+      "output": 2.7,
+      "audio_input": 12.0
+    },
+    "doubao-seed-2-1-pro": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.1-pro 深度推理旗舰模型（1M 上下文）",
+      "aliases": [
+        "doubao-seed-2.1-pro"
+      ],
+      "input": 6.0,
+      "cached_input": 1.2,
+      "output": 30.0
+    },
+    "doubao-seed-2-1-turbo": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.1-turbo 高速推理模型（256K 上下文）",
+      "aliases": [
+        "doubao-seed-2.1-turbo"
+      ],
+      "input": 3.0,
+      "cached_input": 0.6,
+      "output": 15.0
+    },
+    "doubao-seed-2-2-turbo": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-2.2-turbo / Coze-2.2-turbo 多模态高速模型（1M 上下文）",
+      "aliases": [
+        "doubao-seed-2.2-turbo",
+        "doubao-seed-2-2-turbo-261215",
+        "coze-2-2-turbo",
+        "coze-2.2-turbo",
+        "coze-2-2-turbo-261215"
+      ],
+      "input": 3.0,
+      "cached_input": 0.15,
+      "output": 15.0,
+      "audio_input": 45.0
+    },
+    "doubao-seed-audio-1.5": {
+      "provider": "volcengine",
+      "category": "audio",
+      "note": "Doubao-Seed-Audio-1.5 文生音频/无视频参考官方单价 1.00元/分钟（按实际输出秒数精确折算）",
+      "aliases": [
+        "doubao-seed-audio-1-5"
+      ],
+      "expr": "tier(\"base\", seconds / 60)"
+    },
+    "doubao-seed-character": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-Character 角色扮演两档上下文阶梯单价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 0.8,
+          "cached_input": 0.16,
+          "output": 2.0
+        },
+        {
+          "name": "32k_128k",
+          "input": 1.2,
+          "cached_input": 0.16,
+          "output": 6.0
+        }
+      ]
+    },
+    "doubao-seed-evolving": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-Evolving 最新演进模型（1M 上下文，非音频输入 3.0/缓存 0.15，音频输入 45.0，输出 15.0 元）",
+      "input": 3.0,
+      "cached_input": 0.15,
+      "output": 15.0,
+      "audio_input": 45.0
+    },
+    "doubao-seed-translation": {
+      "provider": "volcengine",
+      "category": "chat",
+      "note": "Doubao-Seed-Translation 机器翻译模型在线推理单价",
+      "input": 1.2,
+      "output": 3.6
+    },
+    "doubao-seedance-2-0-260128": {
+      "provider": "volcengine",
+      "category": "video",
+      "note": "Doubao-Seedance-2.0 官方单价：480p/720p 46/28元/M，1080p 51/31元/M，4K 26/16元/M",
+      "aliases": [
+        "doubao-seedance-2.0"
+      ],
+      "expr": "resolution == \"1080p\" && video_input == \"none\" ? tier(\"1080p_none\", tokens * 51 / 1000000) : resolution == \"1080p\" ? tier(\"1080p_video\", tokens * 31 / 1000000) : resolution == \"4k\" && video_input == \"none\" ? tier(\"4k_none\", tokens * 26 / 1000000) : resolution == \"4k\" ? tier(\"4k_video\", tokens * 16 / 1000000) : video_input == \"none\" ? tier(\"none\", tokens * 46 / 1000000) : tier(\"base\", tokens * 28 / 1000000)"
+    },
+    "doubao-seedance-2-0-fast-260128": {
+      "provider": "volcengine",
+      "category": "video",
+      "note": "Doubao-Seedance-2.0-fast 官方单价：480p/720p 无视频 37元/M，含视频 22元/M",
+      "aliases": [
+        "doubao-seedance-2.0-fast"
+      ],
+      "expr": "video_input == \"none\" ? tier(\"none\", tokens * 37 / 1000000) : tier(\"base\", tokens * 22 / 1000000)"
+    },
+    "doubao-seedance-2-0-mini-260615": {
+      "provider": "volcengine",
+      "category": "video",
+      "note": "Doubao-Seedance-2.0-mini 官方单价：480p/720p 无视频 23元/M，含视频 14元/M",
+      "aliases": [
+        "doubao-seedance-2.0-mini"
+      ],
+      "expr": "video_input == \"none\" ? tier(\"none\", tokens * 23 / 1000000) : tier(\"base\", tokens * 14 / 1000000)"
+    },
+    "doubao-seedance-2-5-260628": {
+      "provider": "volcengine",
+      "category": "video",
+      "note": "Doubao-Seedance-2.5 官方单价：480p/720p 无视频 70元/M、含视频 42元/M；1080p 无视频 77元/M、含视频 46元/M（4K 档为 31/19元/M）",
+      "aliases": [
+        "doubao-seedance-2.5"
+      ],
+      "expr": "resolution == \"1080p\" && video_input == \"none\" ? tier(\"1080p_none\", tokens * 77 / 1000000) : resolution == \"1080p\" ? tier(\"1080p_video\", tokens * 46 / 1000000) : video_input == \"none\" ? tier(\"none\", tokens * 70 / 1000000) : tier(\"base\", tokens * 42 / 1000000)"
+    },
+    "doubao-seedance-2-5-flash": {
+      "provider": "volcengine",
+      "category": "video",
+      "note": "Doubao-Seedance-2.5-flash 官方单价：480p/720p 无视频 46元/M，含视频 28元/M",
+      "aliases": [
+        "doubao-seedance-2.5-flash"
+      ],
+      "expr": "video_input == \"none\" ? tier(\"none\", tokens * 46 / 1000000) : tier(\"base\", tokens * 28 / 1000000)"
+    },
+    "doubao-seedream-4-0-250828": {
+      "provider": "volcengine",
+      "category": "image",
+      "note": "Doubao-Seedream-4.0 官方单价：输入图免费，输出图 0.20元/张",
+      "aliases": [
+        "doubao-seedream-4.0"
+      ],
+      "expr": "tier(\"base\", images_up_to_1_5k * 0.2 + images_above_1_5k * 0.2)"
+    },
+    "doubao-seedream-5-0-flash-260915": {
+      "provider": "volcengine",
+      "category": "image",
+      "note": "Doubao-Seedream-5.0-flash 官方单价：输入图免费，输出图 0.12元/张",
+      "aliases": [
+        "doubao-seedream-5.0-flash"
+      ],
+      "expr": "tier(\"base\", images_up_to_1_5k * 0.12 + images_above_1_5k * 0.12)"
+    },
+    "doubao-seedream-5-0-pro-260628": {
+      "provider": "volcengine",
+      "category": "image",
+      "note": "Doubao-Seedream-5.0-pro 官方单价：输入图首张免费、第2张起 0.02元/张；单图 ≤2.61M 0.30元/张、>2.61M 0.60元/张；图层拆分减半 (0.15 / 0.30元/张)",
+      "aliases": [
+        "doubao-seedream-5.0-pro"
+      ],
+      "expr": "layer_decomposition == true ? tier(\"layer\", images_up_to_1_5k * 0.15 + images_above_1_5k * 0.3 + max(0, input_images - 1) * 0.02) : tier(\"base\", images_up_to_1_5k * 0.3 + images_above_1_5k * 0.6 + max(0, input_images - 1) * 0.02)"
+    },
+    "doubao-seedream-5-5-261028": {
+      "provider": "volcengine",
+      "category": "image",
+      "note": "Doubao-Seedream-5.5 官方单价：输入图 0.05元/张，P≤2.61M (≤1.5K) 0.13元/张，2.61M<P≤4.63M (2K) 0.23元/张（4.63M<P≤8.30M 为 0.52元/张）",
+      "aliases": [
+        "doubao-seedream-5.5"
+      ],
+      "expr": "tier(\"base\", images_up_to_1_5k * 0.13 + images_above_1_5k * 0.23 + input_images * 0.05)"
+    },
+    "embedding-3": {
+      "provider": "zhipu",
+      "category": "embedding",
+      "note": "智谱 Embedding-3 / Embedding-2 文本向量官方单价 0.50元/百万Tokens",
+      "aliases": [
+        "embedding-2"
+      ],
+      "input": 0.5,
+      "output": 0.0
+    },
+    "embedding-v1": {
+      "provider": "baidu",
+      "category": "embedding",
+      "note": "百度千帆 Embedding-V1 文本向量模型",
+      "input": 0.5,
+      "output": 0.0
+    },
+    "ernie-5.1": {
+      "provider": "baidu",
+      "category": "chat",
+      "note": "ERNIE-5.1 官方两档上下文阶梯单价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 4.0,
+          "output": 18.0
+        },
+        {
+          "name": "32k_128k",
+          "input": 6.0,
+          "output": 22.0
+        }
+      ]
+    },
+    "ernie-5.5-flash-preview": {
+      "provider": "baidu",
+      "category": "chat",
+      "note": "ERNIE-5.5-Flash-Preview 官方目录原价（08:00-22:00 高峰 2/0.2/8 元，22:00-次日08:00 空闲 5 折）",
+      "aliases": [
+        "ernie-5.5-flash"
+      ],
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 8.0,
+      "time_rule": {
+        "calendar_mode": "daily",
+        "window_kind": "peak_windows",
+        "windows": [
+          {
+            "start": "08:00",
+            "end": "22:00"
+          }
+        ],
+        "off_peak_ratio": 0.5
+      }
+    },
+    "ernie-light-dt-1.0": {
+      "provider": "baidu",
+      "category": "chat",
+      "note": "ERNIE-Light-DT-1.0 官方按量单价",
+      "aliases": [
+        "ernie-light-dt"
+      ],
+      "input": 8.0,
+      "cached_input": 0.8,
+      "output": 28.0
+    },
+    "ernie-wizshot-me-2.0": {
+      "provider": "baidu",
+      "category": "video",
+      "note": "文心一镜 ERNIE-Wizshot-ME 2.0 (1080P 0.70元/秒)",
+      "aliases": [
+        "ernie-wizshot-me"
+      ],
+      "expr": "tier(\"base\", seconds * 0.7)"
+    },
+    "ernie-wizshot-r1": {
+      "provider": "baidu",
+      "category": "video",
+      "note": "文心一镜 ERNIE-Wizshot-R1 (720P 无视频输入 0.157元/秒，含视频输入 0.24元/秒)",
+      "expr": "video_input == \"video\" ? tier(\"video\", seconds * 0.24) : tier(\"base\", seconds * 0.157)"
+    },
+    "glm-4-air-250414": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-Air-250414 (128K 上下文)",
+      "input": 0.5,
+      "cached_input": 0.25,
+      "output": 0.5
+    },
+    "glm-4-airx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-AirX 极速推理模型",
+      "input": 10.0,
+      "output": 10.0
+    },
+    "glm-4-assistant": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-Assistant 智能体模型",
+      "input": 5.0,
+      "output": 5.0
+    },
+    "glm-4-flash-250414": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-Flash-250414 / GLM-Z1-Flash 官方免费模型",
+      "aliases": [
+        "glm-z1-flash"
+      ],
+      "input": 0.0,
+      "output": 0.0
+    },
+    "glm-4-flashx-250414": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-FlashX-250414 轻量高速模型",
+      "input": 0.1,
+      "cached_input": 0.05,
+      "output": 0.1
+    },
+    "glm-4-long": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-Long 1M 长文本模型",
+      "input": 1.0,
+      "cached_input": 0.5,
+      "output": 1.0
+    },
+    "glm-4-plus": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4-Plus (128K 上下文)",
+      "input": 5.0,
+      "cached_input": 2.5,
+      "output": 5.0
+    },
+    "glm-4-voice": {
+      "provider": "zhipu",
+      "category": "audio",
+      "note": "GLM-4-Voice 端到端语音对话模型 80元/百万Tokens",
+      "input": 80.0,
+      "output": 80.0
+    },
+    "glm-4.1v-thinking-flashx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.1V-Thinking-FlashX 视觉推理模型",
+      "input": 2.0,
+      "output": 2.0
+    },
+    "glm-4.5-air": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.5-Air 官方输入×输出双维阶梯定价（[0,32K) 短输出 0.8/0.16/2、长输出 0.8/0.16/6，[32K,128K) 1.2/0.24/8）",
+      "expr": "len < 32000 && c < 200 ? tier(\"0_32k_short\", p * 0.8 + cr * 0.16 + c * 2) : len < 32000 ? tier(\"0_32k\", p * 0.8 + cr * 0.16 + c * 6) : tier(\"32k_128k\", p * 1.2 + cr * 0.24 + c * 8)"
+    },
+    "glm-4.5v": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.5V 视觉理解两档阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 2.0,
+          "cached_input": 0.4,
+          "output": 6.0
+        },
+        {
+          "name": "32k_64k",
+          "input": 4.0,
+          "cached_input": 0.8,
+          "output": 12.0
+        }
+      ]
+    },
+    "glm-4.6v": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.6V 视觉理解两档阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 1.0,
+          "cached_input": 0.2,
+          "output": 3.0
+        },
+        {
+          "name": "32k_128k",
+          "input": 2.0,
+          "cached_input": 0.4,
+          "output": 6.0
+        }
+      ]
+    },
+    "glm-4.6v-flash": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.6V-Flash / 4V-Flash / 4.1V-Thinking-Flash 官方免费视觉模型",
+      "aliases": [
+        "glm-4v-flash",
+        "glm-4.1v-thinking-flash"
+      ],
+      "input": 0.0,
+      "output": 0.0
+    },
+    "glm-4.6v-flashx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.6V-FlashX 视觉理解两档阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 0.15,
+          "cached_input": 0.03,
+          "output": 1.5
+        },
+        {
+          "name": "32k_128k",
+          "input": 0.3,
+          "cached_input": 0.03,
+          "output": 3.0
+        }
+      ]
+    },
+    "glm-4.7": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.7 官方输入×输出双维阶梯定价（[0,32K) 短输出 2/0.4/8、长输出 3/0.6/14，[32K,200K) 4/0.8/16）",
+      "expr": "len < 32000 && c < 200 ? tier(\"0_32k_short\", p * 2 + cr * 0.4 + c * 8) : len < 32000 ? tier(\"0_32k\", p * 3 + cr * 0.6 + c * 14) : tier(\"32k_200k\", p * 4 + cr * 0.8 + c * 16)"
+    },
+    "glm-4.7-flash": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.7-Flash 官方免费模型 (200K 上下文)",
+      "input": 0.0,
+      "cached_input": 0.0,
+      "output": 0.0
+    },
+    "glm-4.7-flashx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4.7-FlashX (200K 上下文)",
+      "input": 0.5,
+      "cached_input": 0.1,
+      "output": 3.0
+    },
+    "glm-4v-plus-0111": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-4V-Plus-0111 视觉理解模型",
+      "input": 4.0,
+      "cached_input": 2.0,
+      "output": 4.0
+    },
+    "glm-5": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5 两档上下文阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 4.0,
+          "cached_input": 1.0,
+          "output": 18.0
+        },
+        {
+          "name": "32k_plus",
+          "input": 6.0,
+          "cached_input": 1.5,
+          "output": 22.0
+        }
+      ]
+    },
+    "glm-5-turbo": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5-Turbo 两档上下文阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 5.0,
+          "cached_input": 1.2,
+          "output": 22.0
+        },
+        {
+          "name": "32k_plus",
+          "input": 7.0,
+          "cached_input": 1.8,
+          "output": 26.0
+        }
+      ]
+    },
+    "glm-5.1": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.1 两档上下文阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 6.0,
+          "cached_input": 1.3,
+          "output": 24.0
+        },
+        {
+          "name": "32k_plus",
+          "input": 8.0,
+          "cached_input": 2.0,
+          "output": 28.0
+        }
+      ]
+    },
+    "glm-5.2": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.2 1M 上下文旗舰模型",
+      "input": 8.0,
+      "cached_input": 2.0,
+      "output": 28.0
+    },
+    "glm-5.3": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.3 1M 上下文旗舰文本模型",
+      "input": 8.0,
+      "cached_input": 2.0,
+      "output": 28.0
+    },
+    "glm-5.3-flash": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.3-Flash 原生多模态高速模型（1M 上下文标准价）",
+      "input": 0.8,
+      "cached_input": 0.23,
+      "output": 2.8
+    },
+    "glm-5.3-flashx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.3-FlashX / Legal 增强高速多模态模型",
+      "aliases": [
+        "glm-5.3-flashx-legal"
+      ],
+      "input": 2.0,
+      "cached_input": 0.57,
+      "output": 7.0
+    },
+    "glm-5.4": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "智谱 GLM-5.4 最新全模态旗舰（1M 上下文，官方单价 8 / 2 / 28 元）",
+      "input": 8.0,
+      "cached_input": 2.0,
+      "output": 28.0
+    },
+    "glm-5v-turbo": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-5V-Turbo 视觉理解两档阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 5.0,
+          "cached_input": 1.2,
+          "output": 22.0
+        },
+        {
+          "name": "32k_plus",
+          "input": 7.0,
+          "cached_input": 1.8,
+          "output": 26.0
+        }
+      ]
+    },
+    "glm-asr-2512": {
+      "provider": "zhipu",
+      "category": "audio",
+      "note": "GLM-ASR-2512 语音识别模型（输入 16元/百万Tokens，输出不计费）",
+      "input": 16.0,
+      "output": 0.0
+    },
+    "glm-image": {
+      "provider": "zhipu",
+      "category": "image",
+      "note": "GLM-Image 图像生成官方单价 0.10元/次",
+      "fixed": 0.1,
+      "per_image": true
+    },
+    "glm-ocr": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-OCR 专业文档与图片识别模型",
+      "input": 0.2,
+      "output": 0.2
+    },
+    "glm-z1-air": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-Z1-Air 推理模型",
+      "input": 0.5,
+      "output": 0.5
+    },
+    "glm-z1-airx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-Z1-AirX 极速推理模型",
+      "input": 5.0,
+      "output": 5.0
+    },
+    "glm-z1-flashx": {
+      "provider": "zhipu",
+      "category": "chat",
+      "note": "GLM-Z1-FlashX 轻量推理模型",
+      "input": 0.1,
+      "output": 0.1
+    },
+    "gte-rerank-v2": {
+      "provider": "qwen",
+      "category": "rerank",
+      "note": "百炼 gte-rerank-v2 文本排序模型官方单价 0.80元/百万Tokens",
+      "input": 0.8,
+      "output": 0.0
+    },
+    "happyhorse-1.1-t2v": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "HappyHorse 1.1 视频生成官方单价：480P 0.45元/秒，720P 0.90元/秒，1080P 1.20元/秒",
+      "aliases": [
+        "happyhorse-1.1-i2v",
+        "happyhorse-1.1-r2v"
+      ],
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.45) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.9) : tier(\"base\", seconds * 1.2)"
+    },
+    "hunyuan-role-latest": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元角色扮演模型 Hy-Role 官方单价",
+      "aliases": [
+        "hy-role"
+      ],
+      "input": 2.4,
+      "output": 9.6
+    },
+    "hy-asr-3.0": {
+      "provider": "tencent",
+      "category": "audio",
+      "note": "腾讯混元语音识别 Hy-ASR-3.0 官方单价 10元/百万Tokens（22 tokens/秒，折合 0.00022元/秒）",
+      "aliases": [
+        "hy-asr-3.0-preview"
+      ],
+      "input": 10.0,
+      "output": 0.0
+    },
+    "hy-image-3.5": {
+      "provider": "tencent",
+      "category": "image",
+      "note": "腾讯混元 Hy-Image-3.5 按 Token 计费 10元/百万Tokens（1K 标准图 15,000 tokens = 0.15元/张，2K 20,000 tokens = 0.20元/张）",
+      "aliases": [
+        "hy-image-3.5-preview"
+      ],
+      "input": 0.0,
+      "output": 10.0,
+      "image_output": 10.0
+    },
+    "hy-image-lite": {
+      "provider": "tencent",
+      "category": "image",
+      "note": "腾讯混元 HY-Image-Lite 官方按张计费 0.099元/张",
+      "fixed": 0.099,
+      "per_image": true
+    },
+    "hy-image-v3.0": {
+      "provider": "tencent",
+      "category": "image",
+      "note": "腾讯混元 HY-Image-V3.0 官方按张计费 0.20元/张",
+      "fixed": 0.2,
+      "per_image": true
+    },
+    "hy-mt3-lite": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元轻量翻译模型 Hy-MT3-Lite 官方单价",
+      "aliases": [
+        "hy-mt2-lite"
+      ],
+      "input": 0.3,
+      "output": 1.2
+    },
+    "hy-mt3-pro": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元翻译模型 Hy-MT3-Pro / Plus 官方单价",
+      "aliases": [
+        "hy-mt3-plus",
+        "hy-mt2-pro",
+        "hy-mt2-plus"
+      ],
+      "input": 0.5,
+      "output": 2.0
+    },
+    "hy-simulmt": {
+      "provider": "tencent",
+      "category": "audio",
+      "note": "腾讯混元语音同传 Hy-SimulMT 官方单价 300元/百万Tokens（22 tokens/秒，折合 0.0066元/秒）",
+      "input": 300.0,
+      "output": 0.0
+    },
+    "hy-video-1.5": {
+      "provider": "tencent",
+      "category": "video",
+      "note": "腾讯混元 Hy-Video-1.5 文/图生视频 720P 官方折合单价 0.30元/秒（30,000 tokens/秒 × 10元/百万tokens）",
+      "expr": "tier(\"base\", seconds * 0.3)"
+    },
+    "hy-vision-1.5-thinking": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元 HY-Vision-1.5-Thinking / HY-Vision-Video 视觉推理模型",
+      "aliases": [
+        "hy-vision-video"
+      ],
+      "input": 3.0,
+      "output": 9.0
+    },
+    "hy-vision-2.0-instruct": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元 HY-Vision-2.0-Instruct 多模态理解模型",
+      "input": 7.5,
+      "output": 17.5
+    },
+    "hy3": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元 Hy3 官方目录价",
+      "input": 1.0,
+      "cached_input": 0.25,
+      "output": 4.0
+    },
+    "hy4": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元 Hy4 / Hy4 Preview 官方目录价（注：2026-12-31 前官方结算享 5 折优惠）",
+      "aliases": [
+        "hy4-preview"
+      ],
+      "input": 6.0,
+      "cached_input": 0.3,
+      "output": 18.0
+    },
+    "hy4-flash": {
+      "provider": "tencent",
+      "category": "chat",
+      "note": "腾讯混元 Hy4 Flash 官方目录价",
+      "input": 0.5,
+      "cached_input": 0.02,
+      "output": 2.0
+    },
+    "image-01": {
+      "provider": "minimax",
+      "category": "image",
+      "note": "MiniMax image-01 / image-01-live 官方单价 0.025元/张",
+      "aliases": [
+        "image-01-live"
+      ],
+      "fixed": 0.025,
+      "per_image": true
+    },
+    "kimi-k2.6": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K2.6 官方标价",
+      "input": 6.5,
+      "cached_input": 1.1,
+      "output": 27.0
+    },
+    "kimi-k2.7-code": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K2.7 Code 编程模型官方标价",
+      "input": 6.5,
+      "cached_input": 1.3,
+      "output": 27.0
+    },
+    "kimi-k2.7-code-highspeed": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K2.7 Code Highspeed 编程高速版官方标价",
+      "input": 13.0,
+      "cached_input": 2.6,
+      "output": 54.0
+    },
+    "kimi-k3": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K3 官方标价（1M 上下文，支持 5m/1h 显式缓存写入与读取）",
+      "input": 20.0,
+      "cached_input": 2.0,
+      "cache_write": 20.0,
+      "cache_write_1h": 40.0,
+      "output": 100.0
+    },
+    "kimi-k3.1-pro": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K3.1 Pro 官方标价（1M 上下文，支持 5m/1h 显式缓存写入与缓存读取 10% 折扣）",
+      "input": 13.0,
+      "cached_input": 1.3,
+      "cache_write": 13.0,
+      "cache_write_1h": 26.0,
+      "output": 68.0
+    },
+    "kimi-k3.1-pro-highspeed": {
+      "provider": "moonshot",
+      "category": "chat",
+      "note": "Kimi K3.1 Pro Highspeed 高速版官方标价",
+      "input": 26.0,
+      "cached_input": 1.3,
+      "cache_write": 26.0,
+      "cache_write_1h": 52.0,
+      "output": 136.0
+    },
+    "musesteamer-air-i2v": {
+      "provider": "baidu",
+      "category": "video",
+      "note": "百度蒸汽机 Air 图生视频（官方 5秒 = 1元，折合 0.20元/秒）",
+      "expr": "tier(\"base\", seconds * 0.2)"
+    },
+    "musesteamer-air-image": {
+      "provider": "baidu",
+      "category": "image",
+      "note": "百度蒸汽机 Air 图像生成 0.05元/张 (1024x1024)",
+      "fixed": 0.05,
+      "per_image": true
+    },
+    "qianfan-ocr": {
+      "provider": "baidu",
+      "category": "chat",
+      "note": "百度千帆 Qianfan-OCR 文档识别模型",
+      "input": 0.45,
+      "output": 1.8
+    },
+    "qwen-audio-3.1-asr-flash": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "Qwen-Audio-3.1-ASR-Flash 语音识别按 Token 计费",
+      "aliases": [
+        "qwen-audio-3.1-asr-flash-filetrans"
+      ],
+      "input": 0.8,
+      "output": 2.7
+    },
+    "qwen-audio-3.1-realtime-flash": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "Qwen-Audio-3.1-Realtime-Flash 实时语音对话模型",
+      "aliases": [
+        "qwen-audio-3.0-realtime-flash"
+      ],
+      "input": 1.5,
+      "output": 4.5,
+      "audio_input": 6.0,
+      "audio_output": 12.0
+    },
+    "qwen-audio-3.1-realtime-plus": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "Qwen-Audio-3.1-Realtime-Plus 实时语音对话模型",
+      "aliases": [
+        "qwen-audio-3.0-realtime-plus"
+      ],
+      "input": 5.0,
+      "output": 40.0,
+      "audio_input": 40.0,
+      "audio_output": 150.0
+    },
+    "qwen-audio-3.1-tts-flash": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "Qwen-Audio-3.1-TTS-Flash 语音合成按 Token 计费",
+      "input": 1.5,
+      "output": 12.0
+    },
+    "qwen-audio-3.1-tts-next": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "Qwen-Audio-3.1-TTS-Next 语音生成按 Token 计费",
+      "input": 6.0,
+      "output": 12.0
+    },
+    "qwen-deep-research": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问深入研究模型 Qwen-Deep-Research",
+      "input": 54.0,
+      "output": 163.0
+    },
+    "qwen-doc-turbo": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问数据挖掘模型 Qwen-Doc-Turbo",
+      "input": 0.6,
+      "output": 1.0
+    },
+    "qwen-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问-Flash 三档上下文阶梯定价",
+      "aliases": [
+        "qwen-flash-2025-07-28"
+      ],
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.15,
+          "cached_input": 0.03,
+          "output": 1.5
+        },
+        {
+          "name": "128k_256k",
+          "max_len": 256000,
+          "input": 0.6,
+          "cached_input": 0.12,
+          "output": 6.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 1.2,
+          "cached_input": 0.24,
+          "output": 12.0
+        }
+      ]
+    },
+    "qwen-image-2.0": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 2.0 官方单价 0.20元/张",
+      "aliases": [
+        "qwen-image-2.0-2026-03-03"
+      ],
+      "fixed": 0.2,
+      "per_image": true
+    },
+    "qwen-image-2.0-pro": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 2.0 Pro 官方单价 0.50元/张",
+      "aliases": [
+        "qwen-image-2.0-pro-2026-06-22",
+        "qwen-image-2.0-pro-2026-04-22",
+        "qwen-image-2.0-pro-2026-03-03"
+      ],
+      "fixed": 0.5,
+      "per_image": true
+    },
+    "qwen-image-2.1-pro": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 2.1 Pro 官方单价 0.25元/张",
+      "fixed": 0.25,
+      "per_image": true
+    },
+    "qwen-image-2.1-turbo": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 2.1 Turbo 官方单价 0.10元/张",
+      "fixed": 0.1,
+      "per_image": true
+    },
+    "qwen-image-3.0": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 3.0 官方单价：输入图 0.02元/张，输出 1K/2K 均为 0.18元/张",
+      "expr": "tier(\"base\", image_count * 0.18 + input_image_count * 0.02)"
+    },
+    "qwen-image-3.0-pro": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "千问生图 3.0 Pro 官方单价：输入图 0.02元/张，输出 1K 0.25元/张、2K 0.50元/张",
+      "expr": "output_image_type == \"qima_output_1k\" ? tier(\"qima_output_1k\", image_count * 0.25 + input_image_count * 0.02) : tier(\"base\", image_count * 0.5 + input_image_count * 0.02)"
+    },
+    "qwen-long": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问-Long 超长文档分析模型",
+      "input": 0.5,
+      "output": 2.0
+    },
+    "qwen-max": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问-Max 经典非思考版（无阶梯统一定价 2.4 / 9.6 元）",
+      "input": 2.4,
+      "output": 9.6
+    },
+    "qwen-mt-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问翻译模型 Qwen-MT-Flash",
+      "input": 0.7,
+      "output": 1.95
+    },
+    "qwen-mt-lite": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问翻译模型 Qwen-MT-Lite",
+      "input": 0.6,
+      "output": 1.6
+    },
+    "qwen-mt-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问翻译模型 Qwen-MT-Plus",
+      "input": 1.8,
+      "output": 5.4
+    },
+    "qwen-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问-Plus 三档上下文阶梯定价（常规非思考模式输出 2 / 20 / 48 元；开启思考模式输出为 8 / 24 / 64 元）",
+      "aliases": [
+        "qwen-plus-latest",
+        "qwen-plus-2025-12-01"
+      ],
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.8,
+          "cached_input": 0.16,
+          "cache_write": 1.0,
+          "output": 2.0
+        },
+        {
+          "name": "128k_256k",
+          "max_len": 256000,
+          "input": 2.4,
+          "cached_input": 0.48,
+          "cache_write": 3.0,
+          "output": 20.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 4.8,
+          "cached_input": 0.96,
+          "cache_write": 6.0,
+          "output": 48.0
+        }
+      ]
+    },
+    "qwen-vl-ocr": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问-VL-OCR 视觉文字识别模型",
+      "aliases": [
+        "qwen-vl-ocr-2025-11-20"
+      ],
+      "input": 0.3,
+      "output": 0.5
+    },
+    "qwen3-coder-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3-Coder-Flash 代码模型四档阶梯定价",
+      "aliases": [
+        "qwen3-coder-flash-2025-07-28"
+      ],
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 1.0,
+          "output": 4.0
+        },
+        {
+          "name": "32k_128k",
+          "max_len": 128000,
+          "input": 1.5,
+          "output": 6.0
+        },
+        {
+          "name": "128k_256k",
+          "max_len": 256000,
+          "input": 2.5,
+          "output": 10.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 5.0,
+          "output": 25.0
+        }
+      ]
+    },
+    "qwen3-vl-embedding": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "千问3-VL 多模态向量（文本 0.70元/M，图片/视频 1.80元/M）",
+      "aliases": [
+        "qwen2.5-vl-embedding"
+      ],
+      "input": 0.7,
+      "output": 0.0,
+      "image_input": 1.8
+    },
+    "qwen3-vl-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3-VL-Plus 视觉理解三档阶梯定价",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 1.0,
+          "cached_input": 0.2,
+          "output": 10.0
+        },
+        {
+          "name": "32k_128k",
+          "max_len": 128000,
+          "input": 1.5,
+          "cached_input": 0.3,
+          "output": 15.0
+        },
+        {
+          "name": "128k_256k",
+          "input": 3.0,
+          "cached_input": 0.6,
+          "output": 30.0
+        }
+      ]
+    },
+    "qwen3.5-122b-a10b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.5-122B-A10B 两档阶梯单价",
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.8,
+          "output": 6.4
+        },
+        {
+          "name": "128k_256k",
+          "input": 2.0,
+          "output": 16.0
+        }
+      ]
+    },
+    "qwen3.5-27b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.5-27B 两档阶梯单价",
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.6,
+          "output": 4.8
+        },
+        {
+          "name": "128k_256k",
+          "input": 1.8,
+          "output": 14.4
+        }
+      ]
+    },
+    "qwen3.5-35b-a3b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.5-35B-A3B 两档阶梯单价",
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.4,
+          "output": 3.2
+        },
+        {
+          "name": "128k_256k",
+          "input": 1.6,
+          "output": 12.8
+        }
+      ]
+    },
+    "qwen3.5-397b-a17b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.5-397B-A17B 两档阶梯单价",
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 1.2,
+          "output": 7.2
+        },
+        {
+          "name": "128k_256k",
+          "input": 3.0,
+          "output": 18.0
+        }
+      ]
+    },
+    "qwen3.5-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.5-Flash 三档上下文阶梯定价",
+      "aliases": [
+        "qwen3.5-flash-2026-02-23"
+      ],
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.2,
+          "cached_input": 0.04,
+          "output": 2.0
+        },
+        {
+          "name": "128k_256k",
+          "max_len": 256000,
+          "input": 0.8,
+          "cached_input": 0.16,
+          "output": 8.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 1.2,
+          "cached_input": 0.24,
+          "output": 12.0
+        }
+      ]
+    },
+    "qwen3.5-ocr": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.5-OCR 文字识别模型",
+      "input": 0.5,
+      "output": 2.0
+    },
+    "qwen3.5-omni-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.5-Omni-Flash 全模态模型",
+      "aliases": [
+        "qwen3.5-omni-flash-2026-03-15"
+      ],
+      "input": 2.2,
+      "output": 13.3,
+      "audio_input": 18.0,
+      "audio_output": 72.0
+    },
+    "qwen3.5-omni-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.5-Omni-Plus 全模态模型（文本/图片/视频输入 7元、音频输入 53元；文本输出 40元、音频输出 213元）",
+      "aliases": [
+        "qwen3.5-omni-plus-2026-03-15"
+      ],
+      "input": 7.0,
+      "output": 40.0,
+      "audio_input": 53.0,
+      "audio_output": 213.0
+    },
+    "qwen3.5-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.5-Plus 三档上下文阶梯定价",
+      "aliases": [
+        "qwen3.5-plus-2026-04-20",
+        "qwen3.5-plus-2026-02-15"
+      ],
+      "tiers": [
+        {
+          "name": "0_128k",
+          "max_len": 128000,
+          "input": 0.8,
+          "cached_input": 0.16,
+          "cache_write": 1.0,
+          "output": 4.8
+        },
+        {
+          "name": "128k_256k",
+          "max_len": 256000,
+          "input": 2.0,
+          "cached_input": 0.4,
+          "cache_write": 2.5,
+          "output": 12.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 4.0,
+          "cached_input": 0.8,
+          "cache_write": 5.0,
+          "output": 24.0
+        }
+      ]
+    },
+    "qwen3.6-27b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.6-27B 开源版官方托管单价",
+      "input": 3.0,
+      "output": 18.0
+    },
+    "qwen3.6-35b-a3b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.6-35B-A3B 开源版官方托管单价",
+      "input": 1.8,
+      "output": 10.8
+    },
+    "qwen3.6-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.6-Flash 两档上下文阶梯定价",
+      "aliases": [
+        "qwen3.6-flash-2026-04-16"
+      ],
+      "tiers": [
+        {
+          "name": "0_256k",
+          "max_len": 256000,
+          "input": 1.2,
+          "cached_input": 0.24,
+          "cache_write": 1.5,
+          "output": 7.2
+        },
+        {
+          "name": "256k_1m",
+          "input": 4.8,
+          "cached_input": 0.96,
+          "cache_write": 6.0,
+          "output": 28.8
+        }
+      ]
+    },
+    "qwen3.6-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.6-Plus 两档上下文阶梯定价",
+      "aliases": [
+        "qwen3.6-plus-2026-04-02"
+      ],
+      "tiers": [
+        {
+          "name": "0_256k",
+          "max_len": 256000,
+          "input": 2.0,
+          "cached_input": 0.4,
+          "cache_write": 2.5,
+          "output": 12.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 8.0,
+          "cached_input": 1.6,
+          "cache_write": 10.0,
+          "output": 48.0
+        }
+      ]
+    },
+    "qwen3.7-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.7-Flash 三档上下文阶梯定价",
+      "aliases": [
+        "qwen3.7-flash-2026-07-15"
+      ],
+      "tiers": [
+        {
+          "name": "0_32k",
+          "max_len": 32000,
+          "input": 0.2,
+          "cached_input": 0.04,
+          "cache_write": 0.25,
+          "output": 0.8
+        },
+        {
+          "name": "32k_256k",
+          "max_len": 256000,
+          "input": 0.6,
+          "cached_input": 0.12,
+          "cache_write": 0.75,
+          "output": 2.4
+        },
+        {
+          "name": "256k_1m",
+          "input": 1.2,
+          "cached_input": 0.24,
+          "cache_write": 1.5,
+          "output": 4.8
+        }
+      ]
+    },
+    "qwen3.7-max": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.7-Max 旗舰模型（12 / 36 元，隐式缓存命中 20%，显式缓存创建 125%）",
+      "aliases": [
+        "qwen3.7-max-2026-06-08",
+        "qwen3.7-max-2026-05-20",
+        "qwen3.7-max-preview",
+        "qwen3.7-max-2026-05-17"
+      ],
+      "input": 12.0,
+      "cached_input": 2.4,
+      "cache_write": 15.0,
+      "output": 36.0
+    },
+    "qwen3.7-plus": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.7-Plus 两档上下文阶梯原价（非思考与思考模式同价；注：官网当前存在限时8折活动）",
+      "aliases": [
+        "qwen3.7-plus-2026-05-26"
+      ],
+      "tiers": [
+        {
+          "name": "0_256k",
+          "max_len": 256000,
+          "input": 2.0,
+          "cached_input": 0.4,
+          "cache_write": 2.5,
+          "output": 8.0
+        },
+        {
+          "name": "256k_1m",
+          "input": 6.0,
+          "cached_input": 1.2,
+          "cache_write": 7.5,
+          "output": 24.0
+        }
+      ]
+    },
+    "qwen3.7-text-embedding": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "千问3.7 文本向量 / Text-Embedding-v4 官方单价 0.50元/百万Tokens",
+      "aliases": [
+        "text-embedding-v4"
+      ],
+      "input": 0.5,
+      "output": 0.0
+    },
+    "qwen3.7-text-embedding-flash": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "千问3.7 极速文本向量官方单价 0.125元/百万Tokens",
+      "input": 0.125,
+      "output": 0.0
+    },
+    "qwen3.7-text-rerank": {
+      "provider": "qwen",
+      "category": "rerank",
+      "note": "千问3.7 / 千问3 文本与多模态排序模型官方单价 0.50元/百万Tokens",
+      "aliases": [
+        "qwen3-rerank",
+        "qwen3-vl-rerank"
+      ],
+      "input": 0.5,
+      "output": 0.0
+    },
+    "qwen3.8-2.4t-a95b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.8-2.4T-A95B 开源旗舰官方托管单价",
+      "input": 12.0,
+      "cache_write": 15.0,
+      "output": 36.0
+    },
+    "qwen3.8-27b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen3.8-27B 开源版官方托管单价",
+      "input": 3.0,
+      "cached_input": 0.6,
+      "cache_write": 3.75,
+      "output": 12.0
+    },
+    "qwen3.8-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.8-Flash（0<Token≤1M 统一定价 0.8 / 2.7 元）",
+      "input": 0.8,
+      "output": 2.7
+    },
+    "qwen3.8-max": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.8-Max 旗舰模型（0<Token≤1M 统一定价 12 / 36 元，显式缓存创建 125%）",
+      "aliases": [
+        "qwen3.8-max-0902"
+      ],
+      "input": 12.0,
+      "cache_write": 15.0,
+      "output": 36.0
+    },
+    "qwen3.8-omni-flash": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问3.8-Omni-Flash 全模态模型（中国内地部署：输入 0.8、缓存命中 0.1、输出 2.7 元）",
+      "input": 0.8,
+      "cached_input": 0.1,
+      "output": 2.7
+    },
+    "qwen3.8-omni-flash-realtime": {
+      "provider": "qwen",
+      "category": "audio",
+      "note": "千问3.8-Omni-Flash-Realtime 实时多模态交互模型",
+      "input": 1.5,
+      "output": 4.5,
+      "audio_input": 6.0,
+      "audio_output": 12.0
+    },
+    "qwen4-35b-a3b": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "Qwen4-35B-A3B 开源版官方托管单价",
+      "input": 0.4,
+      "output": 2.4
+    },
+    "qwen4-max": {
+      "provider": "qwen",
+      "category": "chat",
+      "note": "千问4-Max 旗舰模型（0<Token≤1M 统一定价 10 / 30 元）",
+      "input": 10.0,
+      "output": 30.0
+    },
+    "rerank": {
+      "provider": "zhipu",
+      "category": "rerank",
+      "note": "智谱 Rerank / GLM-rerank-pro 语义重排序官方单价 0.80元/百万Tokens",
+      "aliases": [
+        "glm-rerank-pro"
+      ],
+      "input": 0.8,
+      "output": 0.0
+    },
+    "text-embedding-v2": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "通用文本向量 v2 / v1 官方单价 0.70元/百万Tokens",
+      "aliases": [
+        "text-embedding-v1"
+      ],
+      "input": 0.7,
+      "output": 0.0
+    },
+    "tongyi-embedding-vision-flash": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "通义多模态向量 Flash 0.15元/百万Tokens",
+      "input": 0.15,
+      "output": 0.0,
+      "image_input": 0.15
+    },
+    "tongyi-embedding-vision-plus": {
+      "provider": "qwen",
+      "category": "embedding",
+      "note": "通义多模态向量 Plus 0.50元/百万Tokens",
+      "input": 0.5,
+      "output": 0.0,
+      "image_input": 0.5
+    },
+    "unlimited-svg": {
+      "provider": "baidu",
+      "category": "chat",
+      "note": "百度千帆 Unlimited-SVG 视觉理解与矢量生成模型",
+      "input": 2.0,
+      "output": 8.0
+    },
+    "viduq1": {
+      "provider": "vidu",
+      "category": "video",
+      "note": "Vidu Q1 / 2.0 系列官方积分单价（1 积分 = 0.03125 元）",
+      "aliases": [
+        "viduq1-classic",
+        "vidu2.0"
+      ],
+      "expr": "tier(\"base\", credits * 0.03125)"
+    },
+    "viduq2-pro": {
+      "provider": "vidu",
+      "category": "video",
+      "note": "Vidu Q2 系列官方积分单价（1 积分 = 0.03125 元）",
+      "aliases": [
+        "viduq2-turbo",
+        "viduq2-pro-fast",
+        "viduq2"
+      ],
+      "expr": "tier(\"base\", credits * 0.03125)"
+    },
+    "viduq3-pro": {
+      "provider": "vidu",
+      "category": "video",
+      "note": "Vidu Q3 系列官方积分单价（1 积分 = 0.03125 元）",
+      "aliases": [
+        "viduq3-pro-fast",
+        "viduq3",
+        "viduq3-mix"
+      ],
+      "expr": "tier(\"base\", credits * 0.03125)"
+    },
+    "viduq3-turbo": {
+      "provider": "vidu",
+      "category": "video",
+      "note": "Vidu Q3 Turbo 官方积分单价（1 积分 = 0.03125 元）",
+      "expr": "tier(\"base\", credits * 0.03125)"
+    },
+    "viduq4-preview": {
+      "provider": "vidu",
+      "category": "video",
+      "note": "Vidu Q4 Preview 官方积分单价（1 积分 = 0.03125 元，540p~4K 按任务实际消耗积分结算）",
+      "expr": "tier(\"base\", credits * 0.03125)"
+    },
+    "wan2.2-i2v-flash": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.2 Flash 图生视频/首尾帧官方单价：480P 0.10元/秒，720P 0.20元/秒，1080P 0.48元/秒",
+      "aliases": [
+        "wan2.2-kf2v-flash"
+      ],
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.1) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.2) : tier(\"base\", seconds * 0.48)"
+    },
+    "wan2.2-t2i-flash": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "万相 2.2 Flash / 2.1 Turbo 图像生成与编辑官方单价 0.14元/张",
+      "aliases": [
+        "wanx2.1-t2i-turbo",
+        "wanx2.1-imageedit"
+      ],
+      "fixed": 0.14,
+      "per_image": true
+    },
+    "wan2.2-t2v-plus": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.2 Plus 文/图生视频官方单价：480P 0.14元/秒，1080P 0.70元/秒",
+      "aliases": [
+        "wan2.2-i2v-plus"
+      ],
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.14) : tier(\"base\", seconds * 0.7)"
+    },
+    "wan2.5-i2v-preview": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.5 图生视频预览版官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.00元/秒",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.3) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan2.5-t2v-preview": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.5 文生视频预览版官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.00元/秒",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.3) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan2.6-i2v": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.6 图生视频 / 参考生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒",
+      "aliases": [
+        "wan2.6-r2v"
+      ],
+      "expr": "resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan2.6-i2v-flash": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.6 I2V/R2V Flash 官方单价：有声 720P 0.30/1080P 0.50元/秒，无声 720P 0.15/1080P 0.25元/秒",
+      "aliases": [
+        "wan2.6-r2v-flash"
+      ],
+      "expr": "resolution == \"720P\" && audio == true ? tier(\"720P_true\", seconds * 0.3) : resolution == \"720P\" && audio == false ? tier(\"720P_false\", seconds * 0.15) : resolution == \"1080P\" && audio == true ? tier(\"1080P_true\", seconds * 0.5) : tier(\"base\", seconds * 0.25)"
+    },
+    "wan2.6-t2i": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "万相 2.6 / 2.5 / 2.2 Plus 图像生成与编辑官方单价 0.20元/张",
+      "aliases": [
+        "wan2.6-image",
+        "wan2.5-t2i-preview",
+        "wan2.5-i2i-preview",
+        "wan2.2-t2i-plus",
+        "wanx2.1-t2i-plus"
+      ],
+      "fixed": 0.2,
+      "per_image": true
+    },
+    "wan2.6-t2v": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.6 文生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒",
+      "expr": "resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan2.7-i2v": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.7 图生视频 / 参考生视频 / 视频编辑官方单价：720P 0.60元/秒，1080P 1.00元/秒",
+      "aliases": [
+        "wan2.7-i2v-2026-04-25",
+        "wan2.7-r2v",
+        "wan2.7-r2v-2026-06-12",
+        "wan2.7-videoedit"
+      ],
+      "expr": "resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan2.7-image": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "万相2.7 Image 官方单价 0.20元/张",
+      "fixed": 0.2,
+      "per_image": true
+    },
+    "wan2.7-image-pro": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "万相2.7 Image Pro 官方单价 0.50元/张",
+      "fixed": 0.5,
+      "per_image": true
+    },
+    "wan2.7-t2v": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相2.7 文生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒",
+      "aliases": [
+        "wan2.7-t2v-2026-06-12",
+        "wan2.7-t2v-2026-04-25"
+      ],
+      "expr": "resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1)"
+    },
+    "wan3.0-video": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相3.0 视频官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.20元/秒（计费时长含输入+输出视频秒数）",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.3) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.6) : tier(\"base\", seconds * 1.2)"
+    },
+    "wan3.0-video-prime": {
+      "provider": "qwen",
+      "category": "video",
+      "note": "万相3.0 Prime 视频官方单价：480P 0.45元/秒，720P 0.90元/秒，1080P 1.80元/秒",
+      "expr": "resolution == \"480P\" ? tier(\"480P\", seconds * 0.45) : resolution == \"720P\" ? tier(\"720P\", seconds * 0.9) : tier(\"base\", seconds * 1.8)"
+    },
+    "yi-lightning": {
+      "provider": "yi",
+      "category": "chat",
+      "note": "零一万物 Yi-Lightning 官方按量单价 0.99元/百万Tokens",
+      "input": 0.99,
+      "output": 0.99
+    },
+    "yi-vision-v2": {
+      "provider": "yi",
+      "category": "chat",
+      "note": "零一万物 Yi-Vision-V2 多模态视觉模型官方单价 6.00元/百万Tokens",
+      "input": 6.0,
+      "output": 6.0
+    },
+    "z-image-turbo": {
+      "provider": "qwen",
+      "category": "image",
+      "note": "Z-Image Turbo 官方单价：关闭提示词改写 0.10元/张，开启提示词改写 0.20元/张",
+      "expr": "prompt_extend == true ? tier(\"true\", image_count * 0.2) : tier(\"base\", image_count * 0.1)"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+provider: perplexity
+label: Perplexity
+currency: USD
+pricing_url: https://docs.perplexity.ai/guides/pricing
+
+models:
+  # ==================== Agent & Grounded Search Models ====================
+  hydra-1-flash:
+    category: chat
+    aliases:
+      - perplexity/hydra-1-flash
+    input: 0.15
+    cached_input: 0.03
+    output: 0.5
+    note: "Perplexity Hydra 1 Flash 官方定价"
+
+  sonar:
+    category: chat
+    aliases:
+      - perplexity/sonar
+    input: 0.25
+    cached_input: 0.0625
+    output: 2.5
+    note: "Perplexity Sonar 官方定价（工具调用费另计）"
+
+  # ==================== Decisions API ====================
+  pplx-decider-v1.3:
+    category: chat
+    aliases:
+      - pplx-decider-latest
+      - pplx-decider-v1.2
+      - guardian-1-decider
+      - guardian-decider-latest
+    input: 0.02
+    output: 0.0
+
+  pplx-decider-flash-v1.3:
+    category: chat
+    aliases:
+      - pplx-decider-flash-latest
+      - pplx-decider-flash-v1.2
+    input: 0.01
+    output: 0.0
+
+  # ==================== Embeddings API ====================
+  pplx-embed-v2-context-0.6b:
+    category: embedding
+    input: 0.02
+    image_input: 0.4
+    output: 0.0
+
+  pplx-embed-v2-context-9b:
+    category: embedding
+    input: 0.12
+    image_input: 0.42
+    output: 0.0
+
+  pplx-embed-v1-0.6b:
+    category: embedding
+    input: 0.004
+    output: 0.0
+
+  pplx-embed-v1-4b:
+    category: embedding
+    input: 0.03
+    output: 0.0
+
+  pplx-embed-context-v1-0.6b:
+    category: embedding
+    input: 0.008
+    output: 0.0
+
+  pplx-embed-context-v1-4b:
+    category: embedding
+    input: 0.05
+    output: 0.0

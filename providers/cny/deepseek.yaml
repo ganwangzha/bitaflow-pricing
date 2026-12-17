@@ -1,0 +1,40 @@
+provider: deepseek
+label: DeepSeek 深度求索
+currency: CNY
+pricing_url: https://api-docs.deepseek.com/zh-cn/quick_start/pricing
+
+models:
+  # ==================== DeepSeek 官网实时在售模型 (2026-12 官网一手标价) ====================
+  deepseek-flash:
+    category: chat
+    aliases:
+      - deepseek-v4-flash
+      - deepseek-v4-flash-vision-exp
+      - deepseek-v4.1-flash-1214
+    input: 2.0
+    cached_input: 0.04
+    output: 8.0
+    time_rule:
+      calendar_mode: workday
+      window_kind: peak_windows
+      windows:
+        - { start: "09:00", end: "12:00" }
+        - { start: "14:00", end: "18:00" }
+      off_peak_ratio: 0.5
+    note: "DeepSeek-V4.1-Flash-1214 官方标价（北京时间工作日 09:00-12:00、14:00-18:00 高峰，其余时段及周末/法定节假日 5 折）"
+
+  deepseek-v4-pro:
+    category: chat
+    aliases:
+      - deepseek-v4-pro-0813
+    input: 9.0
+    cached_input: 0.3
+    output: 27.0
+    time_rule:
+      calendar_mode: workday
+      window_kind: peak_windows
+      windows:
+        - { start: "09:00", end: "12:00" }
+        - { start: "14:00", end: "18:00" }
+      off_peak_ratio: 0.5
+    note: "DeepSeek-V4-Pro-0813 官方标价（北京时间工作日 09:00-12:00、14:00-18:00 高峰，其余时段及周末/法定节假日 5 折）"

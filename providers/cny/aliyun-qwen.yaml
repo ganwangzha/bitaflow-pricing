@@ -1,0 +1,688 @@
+provider: qwen
+label: 阿里云百炼 (通义千问 / 通义万相)
+currency: CNY
+pricing_url: https://help.aliyun.com/zh/model-studio/billing-for-model-studio
+
+models:
+  # ==================== 千问 Max 旗舰系列 (华北2·北京原价) ====================
+  qwen4-max:
+    category: chat
+    input: 10.0
+    output: 30.0
+    note: "千问4-Max 旗舰模型（0<Token≤1M 统一定价 10 / 30 元）"
+
+  qwen3.8-max:
+    category: chat
+    aliases:
+      - qwen3.8-max-0902
+    input: 12.0
+    cache_write: 15.0
+    output: 36.0
+    note: "千问3.8-Max 旗舰模型（0<Token≤1M 统一定价 12 / 36 元，显式缓存创建 125%）"
+
+  qwen3.7-max:
+    category: chat
+    aliases:
+      - qwen3.7-max-2026-06-08
+      - qwen3.7-max-2026-05-20
+      - qwen3.7-max-preview
+      - qwen3.7-max-2026-05-17
+    input: 12.0
+    cached_input: 2.4
+    cache_write: 15.0
+    output: 36.0
+    note: "千问3.7-Max 旗舰模型（12 / 36 元，隐式缓存命中 20%，显式缓存创建 125%）"
+
+  qwen-max:
+    category: chat
+    input: 2.4
+    output: 9.6
+    note: "千问-Max 经典非思考版（无阶梯统一定价 2.4 / 9.6 元）"
+
+  # ==================== 千问 Plus 均衡系列 (华北2·北京原价) ====================
+  qwen3.7-plus:
+    category: chat
+    aliases:
+      - qwen3.7-plus-2026-05-26
+    note: "千问3.7-Plus 两档上下文阶梯原价（非思考与思考模式同价；注：官网当前存在限时8折活动）"
+    tiers:
+      - name: 0_256k
+        max_len: 256000
+        input: 2.0
+        cached_input: 0.4
+        cache_write: 2.5
+        output: 8.0
+      - name: 256k_1m
+        input: 6.0
+        cached_input: 1.2
+        cache_write: 7.5
+        output: 24.0
+
+  qwen3.6-plus:
+    category: chat
+    aliases:
+      - qwen3.6-plus-2026-04-02
+    note: "千问3.6-Plus 两档上下文阶梯定价"
+    tiers:
+      - name: 0_256k
+        max_len: 256000
+        input: 2.0
+        cached_input: 0.4
+        cache_write: 2.5
+        output: 12.0
+      - name: 256k_1m
+        input: 8.0
+        cached_input: 1.6
+        cache_write: 10.0
+        output: 48.0
+
+  qwen3.5-plus:
+    category: chat
+    aliases:
+      - qwen3.5-plus-2026-04-20
+      - qwen3.5-plus-2026-02-15
+    note: "千问3.5-Plus 三档上下文阶梯定价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.8
+        cached_input: 0.16
+        cache_write: 1.0
+        output: 4.8
+      - name: 128k_256k
+        max_len: 256000
+        input: 2.0
+        cached_input: 0.4
+        cache_write: 2.5
+        output: 12.0
+      - name: 256k_1m
+        input: 4.0
+        cached_input: 0.8
+        cache_write: 5.0
+        output: 24.0
+
+  qwen-plus:
+    category: chat
+    aliases:
+      - qwen-plus-latest
+      - qwen-plus-2025-12-01
+    note: "千问-Plus 三档上下文阶梯定价（常规非思考模式输出 2 / 20 / 48 元；开启思考模式输出为 8 / 24 / 64 元）"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.8
+        cached_input: 0.16
+        cache_write: 1.0
+        output: 2.0
+      - name: 128k_256k
+        max_len: 256000
+        input: 2.4
+        cached_input: 0.48
+        cache_write: 3.0
+        output: 20.0
+      - name: 256k_1m
+        input: 4.8
+        cached_input: 0.96
+        cache_write: 6.0
+        output: 48.0
+
+  # ==================== 千问 Flash & Long 高速系列 ====================
+  qwen3.8-flash:
+    category: chat
+    input: 0.8
+    output: 2.7
+    note: "千问3.8-Flash（0<Token≤1M 统一定价 0.8 / 2.7 元）"
+
+  qwen3.7-flash:
+    category: chat
+    aliases:
+      - qwen3.7-flash-2026-07-15
+    note: "千问3.7-Flash 三档上下文阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 0.2
+        cached_input: 0.04
+        cache_write: 0.25
+        output: 0.8
+      - name: 32k_256k
+        max_len: 256000
+        input: 0.6
+        cached_input: 0.12
+        cache_write: 0.75
+        output: 2.4
+      - name: 256k_1m
+        input: 1.2
+        cached_input: 0.24
+        cache_write: 1.5
+        output: 4.8
+
+  qwen3.6-flash:
+    category: chat
+    aliases:
+      - qwen3.6-flash-2026-04-16
+    note: "千问3.6-Flash 两档上下文阶梯定价"
+    tiers:
+      - name: 0_256k
+        max_len: 256000
+        input: 1.2
+        cached_input: 0.24
+        cache_write: 1.5
+        output: 7.2
+      - name: 256k_1m
+        input: 4.8
+        cached_input: 0.96
+        cache_write: 6.0
+        output: 28.8
+
+  qwen3.5-flash:
+    category: chat
+    aliases:
+      - qwen3.5-flash-2026-02-23
+    note: "千问3.5-Flash 三档上下文阶梯定价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.2
+        cached_input: 0.04
+        output: 2.0
+      - name: 128k_256k
+        max_len: 256000
+        input: 0.8
+        cached_input: 0.16
+        output: 8.0
+      - name: 256k_1m
+        input: 1.2
+        cached_input: 0.24
+        output: 12.0
+
+  qwen-flash:
+    category: chat
+    aliases:
+      - qwen-flash-2025-07-28
+    note: "千问-Flash 三档上下文阶梯定价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.15
+        cached_input: 0.03
+        output: 1.5
+      - name: 128k_256k
+        max_len: 256000
+        input: 0.6
+        cached_input: 0.12
+        output: 6.0
+      - name: 256k_1m
+        input: 1.2
+        cached_input: 0.24
+        output: 12.0
+
+  qwen-long:
+    category: chat
+    input: 0.5
+    output: 2.0
+    note: "千问-Long 超长文档分析模型"
+
+  # ==================== 多模态 Omni / VL / OCR / Coder / 专业模型 ====================
+  qwen3.8-omni-flash:
+    category: chat
+    input: 0.8
+    cached_input: 0.1
+    output: 2.7
+    note: "千问3.8-Omni-Flash 全模态模型（中国内地部署：输入 0.8、缓存命中 0.1、输出 2.7 元）"
+
+  qwen3.5-omni-plus:
+    category: chat
+    aliases:
+      - qwen3.5-omni-plus-2026-03-15
+    input: 7.0
+    audio_input: 53.0
+    output: 40.0
+    audio_output: 213.0
+    note: "千问3.5-Omni-Plus 全模态模型（文本/图片/视频输入 7元、音频输入 53元；文本输出 40元、音频输出 213元）"
+
+  qwen3.5-omni-flash:
+    category: chat
+    aliases:
+      - qwen3.5-omni-flash-2026-03-15
+    input: 2.2
+    audio_input: 18.0
+    output: 13.3
+    audio_output: 72.0
+    note: "千问3.5-Omni-Flash 全模态模型"
+
+  qwen3.8-omni-flash-realtime:
+    category: audio
+    input: 1.5
+    audio_input: 6.0
+    output: 4.5
+    audio_output: 12.0
+    note: "千问3.8-Omni-Flash-Realtime 实时多模态交互模型"
+
+  qwen3-vl-plus:
+    category: chat
+    note: "千问3-VL-Plus 视觉理解三档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 1.0
+        cached_input: 0.2
+        output: 10.0
+      - name: 32k_128k
+        max_len: 128000
+        input: 1.5
+        cached_input: 0.3
+        output: 15.0
+      - name: 128k_256k
+        input: 3.0
+        cached_input: 0.6
+        output: 30.0
+
+  qwen3.5-ocr:
+    category: chat
+    input: 0.5
+    output: 2.0
+    note: "千问3.5-OCR 文字识别模型"
+
+  qwen-vl-ocr:
+    category: chat
+    aliases:
+      - qwen-vl-ocr-2025-11-20
+    input: 0.3
+    output: 0.5
+    note: "千问-VL-OCR 视觉文字识别模型"
+
+  qwen3-coder-flash:
+    category: chat
+    aliases:
+      - qwen3-coder-flash-2025-07-28
+    note: "千问3-Coder-Flash 代码模型四档阶梯定价"
+    tiers:
+      - name: 0_32k
+        max_len: 32000
+        input: 1.0
+        output: 4.0
+      - name: 32k_128k
+        max_len: 128000
+        input: 1.5
+        output: 6.0
+      - name: 128k_256k
+        max_len: 256000
+        input: 2.5
+        output: 10.0
+      - name: 256k_1m
+        input: 5.0
+        output: 25.0
+
+  qwen-mt-plus:
+    category: chat
+    input: 1.8
+    output: 5.4
+    note: "千问翻译模型 Qwen-MT-Plus"
+
+  qwen-mt-flash:
+    category: chat
+    input: 0.7
+    output: 1.95
+    note: "千问翻译模型 Qwen-MT-Flash"
+
+  qwen-mt-lite:
+    category: chat
+    input: 0.6
+    output: 1.6
+    note: "千问翻译模型 Qwen-MT-Lite"
+
+  qwen-doc-turbo:
+    category: chat
+    input: 0.6
+    output: 1.0
+    note: "千问数据挖掘模型 Qwen-Doc-Turbo"
+
+  qwen-deep-research:
+    category: chat
+    input: 54.0
+    output: 163.0
+    note: "千问深入研究模型 Qwen-Deep-Research"
+
+  # ==================== 千问开源版官方托管系列 ====================
+  qwen4-35b-a3b:
+    category: chat
+    input: 0.4
+    output: 2.4
+    note: "Qwen4-35B-A3B 开源版官方托管单价"
+
+  qwen3.8-2.4t-a95b:
+    category: chat
+    input: 12.0
+    cache_write: 15.0
+    output: 36.0
+    note: "Qwen3.8-2.4T-A95B 开源旗舰官方托管单价"
+
+  qwen3.8-27b:
+    category: chat
+    input: 3.0
+    cached_input: 0.6
+    cache_write: 3.75
+    output: 12.0
+    note: "Qwen3.8-27B 开源版官方托管单价"
+
+  qwen3.6-35b-a3b:
+    category: chat
+    input: 1.8
+    output: 10.8
+    note: "Qwen3.6-35B-A3B 开源版官方托管单价"
+
+  qwen3.6-27b:
+    category: chat
+    input: 3.0
+    output: 18.0
+    note: "Qwen3.6-27B 开源版官方托管单价"
+
+  qwen3.5-397b-a17b:
+    category: chat
+    note: "Qwen3.5-397B-A17B 两档阶梯单价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 1.2
+        output: 7.2
+      - name: 128k_256k
+        input: 3.0
+        output: 18.0
+
+  qwen3.5-122b-a10b:
+    category: chat
+    note: "Qwen3.5-122B-A10B 两档阶梯单价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.8
+        output: 6.4
+      - name: 128k_256k
+        input: 2.0
+        output: 16.0
+
+  qwen3.5-27b:
+    category: chat
+    note: "Qwen3.5-27B 两档阶梯单价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.6
+        output: 4.8
+      - name: 128k_256k
+        input: 1.8
+        output: 14.4
+
+  qwen3.5-35b-a3b:
+    category: chat
+    note: "Qwen3.5-35B-A3B 两档阶梯单价"
+    tiers:
+      - name: 0_128k
+        max_len: 128000
+        input: 0.4
+        output: 3.2
+      - name: 128k_256k
+        input: 1.6
+        output: 12.8
+
+  # ==================== 语音识别、合成与实时对话 ====================
+  qwen-audio-3.1-asr-flash:
+    category: audio
+    aliases:
+      - qwen-audio-3.1-asr-flash-filetrans
+    input: 0.8
+    output: 2.7
+    note: "Qwen-Audio-3.1-ASR-Flash 语音识别按 Token 计费"
+
+  qwen-audio-3.1-tts-flash:
+    category: audio
+    input: 1.5
+    output: 12.0
+    note: "Qwen-Audio-3.1-TTS-Flash 语音合成按 Token 计费"
+
+  qwen-audio-3.1-tts-next:
+    category: audio
+    input: 6.0
+    output: 12.0
+    note: "Qwen-Audio-3.1-TTS-Next 语音生成按 Token 计费"
+
+  qwen-audio-3.1-realtime-plus:
+    category: audio
+    aliases:
+      - qwen-audio-3.0-realtime-plus
+    input: 5.0
+    audio_input: 40.0
+    output: 40.0
+    audio_output: 150.0
+    note: "Qwen-Audio-3.1-Realtime-Plus 实时语音对话模型"
+
+  qwen-audio-3.1-realtime-flash:
+    category: audio
+    aliases:
+      - qwen-audio-3.0-realtime-flash
+    input: 1.5
+    audio_input: 6.0
+    output: 4.5
+    audio_output: 12.0
+    note: "Qwen-Audio-3.1-Realtime-Flash 实时语音对话模型"
+
+  # ==================== 向量嵌入与重排序 ====================
+  qwen3.7-text-embedding:
+    category: embedding
+    aliases:
+      - text-embedding-v4
+    input: 0.5
+    output: 0.0
+    note: "千问3.7 文本向量 / Text-Embedding-v4 官方单价 0.50元/百万Tokens"
+
+  qwen3.7-text-embedding-flash:
+    category: embedding
+    input: 0.125
+    output: 0.0
+    note: "千问3.7 极速文本向量官方单价 0.125元/百万Tokens"
+
+  text-embedding-v2:
+    category: embedding
+    aliases:
+      - text-embedding-v1
+    input: 0.7
+    output: 0.0
+    note: "通用文本向量 v2 / v1 官方单价 0.70元/百万Tokens"
+
+  qwen3-vl-embedding:
+    category: embedding
+    aliases:
+      - qwen2.5-vl-embedding
+    input: 0.7
+    image_input: 1.8
+    output: 0.0
+    note: "千问3-VL 多模态向量（文本 0.70元/M，图片/视频 1.80元/M）"
+
+  tongyi-embedding-vision-plus:
+    category: embedding
+    input: 0.5
+    image_input: 0.5
+    output: 0.0
+    note: "通义多模态向量 Plus 0.50元/百万Tokens"
+
+  tongyi-embedding-vision-flash:
+    category: embedding
+    input: 0.15
+    image_input: 0.15
+    output: 0.0
+    note: "通义多模态向量 Flash 0.15元/百万Tokens"
+
+  qwen3.7-text-rerank:
+    category: rerank
+    aliases:
+      - qwen3-rerank
+      - qwen3-vl-rerank
+    input: 0.5
+    output: 0.0
+    note: "千问3.7 / 千问3 文本与多模态排序模型官方单价 0.50元/百万Tokens"
+
+  gte-rerank-v2:
+    category: rerank
+    input: 0.8
+    output: 0.0
+    note: "百炼 gte-rerank-v2 文本排序模型官方单价 0.80元/百万Tokens"
+
+  # ==================== 通义万相视频插件模型 (对齐 alibaba 插件 UsageProfiles) ====================
+  wan3.0-video:
+    category: video
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.3) : resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1.2)'
+    note: "万相3.0 视频官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.20元/秒（计费时长含输入+输出视频秒数）"
+
+  wan3.0-video-prime:
+    category: video
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.45) : resolution == "720P" ? tier("720P", seconds * 0.9) : tier("base", seconds * 1.8)'
+    note: "万相3.0 Prime 视频官方单价：480P 0.45元/秒，720P 0.90元/秒，1080P 1.80元/秒"
+
+  wan2.7-t2v:
+    category: video
+    aliases:
+      - wan2.7-t2v-2026-06-12
+      - wan2.7-t2v-2026-04-25
+    expr: 'resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.7 文生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.7-i2v:
+    category: video
+    aliases:
+      - wan2.7-i2v-2026-04-25
+      - wan2.7-r2v
+      - wan2.7-r2v-2026-06-12
+      - wan2.7-videoedit
+    expr: 'resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.7 图生视频 / 参考生视频 / 视频编辑官方单价：720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.6-t2v:
+    category: video
+    expr: 'resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.6 文生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.6-i2v:
+    category: video
+    aliases:
+      - wan2.6-r2v
+    expr: 'resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.6 图生视频 / 参考生视频官方单价：720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.6-i2v-flash:
+    category: video
+    aliases:
+      - wan2.6-r2v-flash
+    expr: 'resolution == "720P" && audio == true ? tier("720P_true", seconds * 0.3) : resolution == "720P" && audio == false ? tier("720P_false", seconds * 0.15) : resolution == "1080P" && audio == true ? tier("1080P_true", seconds * 0.5) : tier("base", seconds * 0.25)'
+    note: "万相2.6 I2V/R2V Flash 官方单价：有声 720P 0.30/1080P 0.50元/秒，无声 720P 0.15/1080P 0.25元/秒"
+
+  wan2.5-t2v-preview:
+    category: video
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.3) : resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.5 文生视频预览版官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.5-i2v-preview:
+    category: video
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.3) : resolution == "720P" ? tier("720P", seconds * 0.6) : tier("base", seconds * 1)'
+    note: "万相2.5 图生视频预览版官方单价：480P 0.30元/秒，720P 0.60元/秒，1080P 1.00元/秒"
+
+  wan2.2-t2v-plus:
+    category: video
+    aliases:
+      - wan2.2-i2v-plus
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.14) : tier("base", seconds * 0.7)'
+    note: "万相2.2 Plus 文/图生视频官方单价：480P 0.14元/秒，1080P 0.70元/秒"
+
+  wan2.2-i2v-flash:
+    category: video
+    aliases:
+      - wan2.2-kf2v-flash
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.1) : resolution == "720P" ? tier("720P", seconds * 0.2) : tier("base", seconds * 0.48)'
+    note: "万相2.2 Flash 图生视频/首尾帧官方单价：480P 0.10元/秒，720P 0.20元/秒，1080P 0.48元/秒"
+
+  happyhorse-1.1-t2v:
+    category: video
+    aliases:
+      - happyhorse-1.1-i2v
+      - happyhorse-1.1-r2v
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.45) : resolution == "720P" ? tier("720P", seconds * 0.9) : tier("base", seconds * 1.2)'
+    note: "HappyHorse 1.1 视频生成官方单价：480P 0.45元/秒，720P 0.90元/秒，1080P 1.20元/秒"
+
+  # ==================== 千问与通义万相图像生成模型 ====================
+  qwen-image-3.0-pro:
+    category: image
+    expr: 'output_image_type == "qima_output_1k" ? tier("qima_output_1k", image_count * 0.25 + input_image_count * 0.02) : tier("base", image_count * 0.5 + input_image_count * 0.02)'
+    note: "千问生图 3.0 Pro 官方单价：输入图 0.02元/张，输出 1K 0.25元/张、2K 0.50元/张"
+
+  qwen-image-3.0:
+    category: image
+    expr: 'tier("base", image_count * 0.18 + input_image_count * 0.02)'
+    note: "千问生图 3.0 官方单价：输入图 0.02元/张，输出 1K/2K 均为 0.18元/张"
+
+  z-image-turbo:
+    category: image
+    expr: 'prompt_extend == true ? tier("true", image_count * 0.2) : tier("base", image_count * 0.1)'
+    note: "Z-Image Turbo 官方单价：关闭提示词改写 0.10元/张，开启提示词改写 0.20元/张"
+
+  qwen-image-2.1-pro:
+    category: image
+    fixed: 0.25
+    per_image: true
+    note: "千问生图 2.1 Pro 官方单价 0.25元/张"
+
+  qwen-image-2.1-turbo:
+    category: image
+    fixed: 0.1
+    per_image: true
+    note: "千问生图 2.1 Turbo 官方单价 0.10元/张"
+
+  qwen-image-2.0-pro:
+    category: image
+    aliases:
+      - qwen-image-2.0-pro-2026-06-22
+      - qwen-image-2.0-pro-2026-04-22
+      - qwen-image-2.0-pro-2026-03-03
+    fixed: 0.5
+    per_image: true
+    note: "千问生图 2.0 Pro 官方单价 0.50元/张"
+
+  qwen-image-2.0:
+    category: image
+    aliases:
+      - qwen-image-2.0-2026-03-03
+    fixed: 0.2
+    per_image: true
+    note: "千问生图 2.0 官方单价 0.20元/张"
+
+  wan2.7-image-pro:
+    category: image
+    fixed: 0.5
+    per_image: true
+    note: "万相2.7 Image Pro 官方单价 0.50元/张"
+
+  wan2.7-image:
+    category: image
+    fixed: 0.2
+    per_image: true
+    note: "万相2.7 Image 官方单价 0.20元/张"
+
+  wan2.6-t2i:
+    category: image
+    aliases:
+      - wan2.6-image
+      - wan2.5-t2i-preview
+      - wan2.5-i2i-preview
+      - wan2.2-t2i-plus
+      - wanx2.1-t2i-plus
+    fixed: 0.2
+    per_image: true
+    note: "万相 2.6 / 2.5 / 2.2 Plus 图像生成与编辑官方单价 0.20元/张"
+
+  wan2.2-t2i-flash:
+    category: image
+    aliases:
+      - wanx2.1-t2i-turbo
+      - wanx2.1-imageedit
+    fixed: 0.14
+    per_image: true
+    note: "万相 2.2 Flash / 2.1 Turbo 图像生成与编辑官方单价 0.14元/张"

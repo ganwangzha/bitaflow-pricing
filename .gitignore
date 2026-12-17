@@ -1,0 +1,11 @@
+# 官网快照缓存（仅本地核对使用）
+snapshots/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统文件
+.DS_Store

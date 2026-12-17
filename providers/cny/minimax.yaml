@@ -1,0 +1,151 @@
+provider: minimax
+label: MiniMax 稀宇科技 & 海螺视频 (Hailuo)
+currency: CNY
+pricing_url: https://platform.minimaxi.com/docs/pricing/overview.md
+
+models:
+  # ==================== MiniMax 官方语言模型 ====================
+  MiniMax-M4:
+    category: chat
+    input: 5.0
+    cached_input: 0.3
+    output: 20.0
+    note: "MiniMax-M4 旗舰语言模型官方单价"
+
+  MiniMax-M4-Highspeed:
+    category: chat
+    input: 10.0
+    cached_input: 0.6
+    output: 40.0
+    note: "MiniMax-M4-Highspeed 高速旗舰语言模型官方单价"
+
+  MiniMax-Internal-Model:
+    category: chat
+    input: 5.0
+    cached_input: 0.3
+    output: 20.0
+    note: "MiniMax-Internal-Model 官方单价"
+
+  MiniMax-M3.1-Flash:
+    category: chat
+    input: 1.0
+    cached_input: 0.1
+    output: 4.0
+    note: "MiniMax-M3.1-Flash 极速轻量语言模型官方单价"
+
+  MiniMax-M3:
+    category: chat
+    note: "MiniMax-M3 标准服务两档上下文官方单价（永久五折后实收标价）"
+    tiers:
+      - name: 0_512k
+        max_len: 512000
+        input: 2.1
+        cached_input: 0.42
+        output: 8.4
+      - name: 512k_plus
+        input: 4.2
+        cached_input: 0.84
+        output: 16.8
+
+  MiniMax-H3-Context-IR:
+    category: chat
+    input: 5.8
+    output: 23.0
+    note: "MiniMax-H3-Context-IR 视频上下文增强接口官方单价"
+
+  # ==================== 海螺视频生成插件模型 (对齐 BitaFlow hailuo 插件 UsageProfiles) ====================
+  MiniMax-H3:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "768P" ? tier("768P", seconds * 0.5 + input_video_seconds * 0.5 + max(0, input_images - 5) * 0.2) : tier("2K", seconds * 0.8 + input_video_seconds * 0.8 + max(0, input_images - 5) * 0.2)'
+    note: "MiniMax-H3 官方单价：768P 输出与输入视频均为 0.50元/秒，2K 均为 0.80元/秒；输入图片前 5 张免费，超出部分 0.20元/张"
+
+  MiniMax-H3-Max:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.33 + input_video_seconds * 0.37 + max(0, input_images - 2) * 0.5) : tier("768P", seconds * 0.5 + input_video_seconds * 0.97 + max(0, input_images - 2) * 0.5)'
+    note: "MiniMax-H3-Max 官方单价：480P 输出 0.33元/秒+输入视频 0.37元/秒，768P 输出 0.50元/秒+输入视频 0.97元/秒；输入图片前 2 张免费，超出部分 0.50元/张"
+
+  MiniMax-H3-Highspeed:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.26 + input_video_seconds * 0.26 + max(0, input_images - 5) * 0.2) : tier("768P", seconds * 0.4 + input_video_seconds * 0.4 + max(0, input_images - 5) * 0.2)'
+    note: "MiniMax-H3-Highspeed 官方单价：480P 0.26元/秒，768P 0.40元/秒；输入图片前 5 张免费，超出 0.20元/张"
+
+  MiniMax-H3-Lite:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "480P" ? tier("480P", seconds * 0.16 + input_video_seconds * 0.16 + max(0, input_images - 5) * 0.13) : tier("768P", seconds * 0.26 + input_video_seconds * 0.26 + max(0, input_images - 5) * 0.13)'
+    note: "MiniMax-H3-Lite 官方单价：480P 0.16元/秒，768P 0.26元/秒；输入图片前 5 张免费，超出 0.13元/张"
+
+  MiniMax-H3-Regeneration:
+    category: video
+    provider: hailuo
+    expr: 'tier("768P_2K", seconds * 0.3 + input_video_seconds * 0.3 + max(0, input_images - 5) * 0.15)'
+    note: "MiniMax-H3 视频再生成 (768P -> 2K)：输出与输入视频 0.30元/秒，超额输入图片 0.15元/张"
+
+  MiniMax-Hailuo-2.3-Fast:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "768P" ? tier("768P", seconds * 0.225) : tier("base", seconds * 0.385)'
+    note: "MiniMax-Hailuo-2.3-Fast 官方单价：768P 6s=1.35元/10s=2.25元 (0.225元/秒)，1080P 6s=2.31元 (0.385元/秒)"
+
+  MiniMax-Hailuo-2.3:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "768P" && seconds <= 6 ? tier("768P_6s", 2) : resolution == "768P" ? tier("768P_10s", 4) : tier("1080P_6s", 3.5)'
+    note: "MiniMax-Hailuo-2.3 官方按条定价：768P 6s=2.00元、10s=4.00元，1080P 6s=3.50元"
+
+  MiniMax-Hailuo-02:
+    category: video
+    provider: hailuo
+    expr: 'resolution == "512P" ? tier("512P", seconds * 0.1) : resolution == "768P" && seconds <= 6 ? tier("768P_6s", 2) : resolution == "768P" ? tier("768P_10s", 4) : tier("1080P_6s", 3.5)'
+    note: "MiniMax-Hailuo-02 官方按条定价：512P 6s=0.60元/10s=1.00元，768P 6s=2.00元/10s=4.00元，1080P 6s=3.50元"
+
+  T2V-01-Director:
+    category: video
+    provider: hailuo
+    aliases:
+      - T2V-01
+      - I2V-01-Director
+      - I2V-01-live
+      - I2V-01
+    expr: 'tier("base", seconds * 0.5)'
+    note: "海螺 T2V-01 / I2V-01 系列官方单价：720P 6s = 3.00元 (0.50元/秒)"
+
+  S2V-01:
+    category: video
+    provider: hailuo
+    expr: 'tier("base", seconds * 0.75)'
+    note: "海螺 S2V-01 主体参考视频官方单价：720P 6s = 4.50元 (0.75元/秒)"
+
+  # ==================== 图片生成模型 ====================
+  MiniMax-H3-Image:
+    category: image
+    input: 15.0
+    image_input: 10.0
+    output: 0.0
+    image_output: 25.0
+    note: "MiniMax-H3-Image 标准版按 Token 计费：文本输入 15元/M，图片输入 10元/M，图片输出 25元/M"
+
+  MiniMax-H3-Image-Highspeed:
+    category: image
+    input: 15.0
+    image_input: 20.0
+    output: 0.0
+    image_output: 50.0
+    note: "MiniMax-H3-Image-Highspeed 极速版按 Token 计费：文本输入 15元/M，图片输入 20元/M，图片输出 50元/M"
+
+  H3-Image-Context-IR:
+    category: chat
+    input: 15.0
+    output: 0.0
+    note: "H3-Image-Context-IR Prompt 增强接口 15元/百万Tokens"
+
+  image-01:
+    category: image
+    aliases:
+      - image-01-live
+    fixed: 0.025
+    per_image: true
+    note: "MiniMax image-01 / image-01-live 官方单价 0.025元/张"

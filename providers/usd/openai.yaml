@@ -1,0 +1,440 @@
+provider: openai
+label: OpenAI
+currency: USD
+pricing_url: https://developers.openai.com/api/docs/pricing
+
+models:
+  # ==================== Flagship & Specialized (272K 上下文阶梯 · Standard Tier) ====================
+  gpt-6.3-astra:
+    category: chat
+    aliases:
+      - gpt-6.3-astra-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 8.0
+        cached_input: 0.4
+        cache_write: 10.0
+        output: 40.0
+      - name: 272k_plus
+        input: 16.0
+        cached_input: 0.8
+        cache_write: 20.0
+        output: 60.0
+    note: "官网 Standard 费率（含 30m cache write；≤272K 短上下文，>272K 长上下文）"
+
+  gpt-6.2-astra:
+    category: chat
+    aliases:
+      - gpt-6.2-astra-law
+      - gpt-6.2-astra-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 8.0
+        cached_input: 0.4
+        cache_write: 10.0
+        output: 40.0
+      - name: 272k_plus
+        input: 16.0
+        cached_input: 0.8
+        cache_write: 20.0
+        output: 60.0
+
+  gpt-6.2-sol:
+    category: chat
+    aliases:
+      - gpt-6.1-sol
+      - gpt-6.2-sol-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 2.0
+        cached_input: 0.1
+        cache_write: 2.5
+        output: 10.0
+      - name: 272k_plus
+        input: 4.0
+        cached_input: 0.2
+        cache_write: 5.0
+        output: 15.0
+
+  gpt-6.1-sol-healthcare:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 2.0
+        cached_input: 0.1
+        output: 10.0
+      - name: 272k_plus
+        input: 4.0
+        cached_input: 0.2
+        output: 15.0
+
+  gpt-6.1-terra:
+    category: chat
+    aliases:
+      - gpt-6.1-terra-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 1.0
+        cached_input: 0.05
+        cache_write: 1.25
+        output: 5.0
+      - name: 272k_plus
+        input: 2.0
+        cached_input: 0.1
+        cache_write: 2.5
+        output: 7.5
+
+  gpt-6-luna:
+    category: chat
+    aliases:
+      - gpt-6-luna-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 0.1
+        cached_input: 0.01
+        cache_write: 0.125
+        output: 0.5
+      - name: 272k_plus
+        input: 0.2
+        cached_input: 0.02
+        cache_write: 0.25
+        output: 0.75
+
+  gpt-6-astra:
+    category: chat
+    aliases:
+      - gpt-6-rosalind
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 10.0
+        cached_input: 1.0
+        cache_write: 12.5
+        output: 50.0
+      - name: 272k_plus
+        input: 20.0
+        cached_input: 2.0
+        cache_write: 25.0
+        output: 75.0
+
+  gpt-6-astra-law:
+    category: chat
+    aliases:
+      - gpt-6-astra-healthcare
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 10.0
+        cached_input: 1.0
+        output: 50.0
+      - name: 272k_plus
+        input: 20.0
+        cached_input: 2.0
+        output: 75.0
+
+  gpt-6-sol:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 2.0
+        cached_input: 0.2
+        cache_write: 2.5
+        output: 10.0
+      - name: 272k_plus
+        input: 4.0
+        cached_input: 0.4
+        cache_write: 5.0
+        output: 15.0
+
+  gpt-6-cyber:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 20.0
+        cached_input: 2.0
+        cache_write: 25.0
+        output: 100.0
+      - name: 272k_plus
+        input: 40.0
+        cached_input: 4.0
+        cache_write: 50.0
+        output: 150.0
+
+  gpt-5.6-sol:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 5.0
+        cached_input: 0.5
+        cache_write: 6.25
+        output: 30.0
+      - name: 272k_plus
+        input: 10.0
+        cached_input: 1.0
+        cache_write: 12.5
+        output: 45.0
+
+  gpt-5.6-terra:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 2.0
+        cached_input: 0.2
+        cache_write: 2.5
+        output: 12.0
+      - name: 272k_plus
+        input: 4.0
+        cached_input: 0.4
+        cache_write: 5.0
+        output: 18.0
+
+  gpt-5.6-luna:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 0.2
+        cached_input: 0.02
+        cache_write: 0.25
+        output: 1.2
+      - name: 272k_plus
+        input: 0.4
+        cached_input: 0.04
+        cache_write: 0.5
+        output: 1.8
+
+  gpt-5.5:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 5.0
+        cached_input: 0.5
+        output: 30.0
+      - name: 272k_plus
+        input: 10.0
+        cached_input: 1.0
+        output: 45.0
+
+  gpt-5.5-pro:
+    category: chat
+    aliases:
+      - gpt-5.4-pro
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 30.0
+        output: 180.0
+      - name: 272k_plus
+        input: 60.0
+        output: 270.0
+
+  gpt-5.4:
+    category: chat
+    tiers:
+      - name: 0_272k
+        max_len: 272000
+        input: 2.5
+        cached_input: 0.25
+        output: 15.0
+      - name: 272k_plus
+        input: 5.0
+        cached_input: 0.5
+        output: 22.5
+
+  # ==================== 单档在售文本 / 代码 / 领域模型 (Standard Tier) ====================
+  gpt-5.4-mini:
+    category: chat
+    input: 0.75
+    cached_input: 0.075
+    output: 4.5
+
+  gpt-5.4-nano:
+    category: chat
+    input: 0.2
+    cached_input: 0.02
+    output: 1.25
+
+  gpt-5.2:
+    category: chat
+    aliases:
+      - gpt-5.3-codex
+    input: 1.75
+    cached_input: 0.175
+    output: 14.0
+
+  gpt-5.2-pro:
+    category: chat
+    input: 21.0
+    output: 168.0
+
+  gpt-5.1:
+    category: chat
+    aliases:
+      - gpt-5-search-api
+    input: 1.25
+    cached_input: 0.125
+    output: 10.0
+
+  gpt-5.6-cyber:
+    category: chat
+    input: 12.5
+    cached_input: 1.25
+    cache_write: 15.625
+    output: 75.0
+
+  gpt-5.5-cyber-preview:
+    category: chat
+    input: 12.5
+    cached_input: 1.25
+    output: 75.0
+
+  gpt-rosalind-research:
+    category: chat
+    aliases:
+      - gpt-rosalind-discovery
+    input: 5.0
+    cached_input: 0.5
+    output: 25.0
+
+  chat-latest:
+    category: chat
+    input: 5.0
+    cached_input: 0.5
+    output: 30.0
+
+  gpt-4.1:
+    category: chat
+    input: 2.0
+    cached_input: 0.5
+    output: 8.0
+
+  gpt-4.1-mini:
+    category: chat
+    input: 0.4
+    cached_input: 0.1
+    output: 1.6
+
+  gpt-4o:
+    category: chat
+    input: 2.5
+    cached_input: 1.25
+    output: 10.0
+
+  gpt-4o-mini:
+    category: chat
+    input: 0.15
+    cached_input: 0.075
+    output: 0.6
+
+  # ==================== 图像生成模型 (Text + Image 模态拆分计费) ====================
+  gpt-image-2.6-sunburst:
+    category: image
+    aliases:
+      - gpt-image-2.6-flare
+      - gpt-image-2.5-sunburst
+      - gpt-image-2.5-flare
+      - gpt-image-2
+    input: 5.0
+    cached_input: 1.25
+    image_input: 8.0
+    output: 0.0
+    image_output: 30.0
+    note: "官网标准价：文本输入 $5/1M (缓存 $1.25)，图片输入 $8/1M，图片输出 $30/1M"
+
+  # ==================== 实时对话与语音多模态模型 ====================
+  gpt-realtime-2.1:
+    category: audio
+    aliases:
+      - gpt-realtime-2
+    input: 4.0
+    cached_input: 0.4
+    image_input: 5.0
+    audio_input: 32.0
+    output: 24.0
+    audio_output: 64.0
+    note: "官网多模态拆分：Text $4/$24 (缓存 $0.4)，Image 输入 $5，Audio $32/$64"
+
+  gpt-realtime-1.5:
+    category: audio
+    aliases:
+      - gpt-realtime
+    input: 4.0
+    cached_input: 0.4
+    image_input: 5.0
+    audio_input: 32.0
+    output: 16.0
+    audio_output: 64.0
+
+  gpt-realtime-2.1-mini:
+    category: audio
+    aliases:
+      - gpt-realtime-mini
+    input: 0.6
+    cached_input: 0.06
+    image_input: 0.8
+    audio_input: 10.0
+    output: 2.4
+    audio_output: 20.0
+
+  gpt-audio-1.5:
+    category: audio
+    aliases:
+      - gpt-audio
+    input: 2.5
+    audio_input: 32.0
+    output: 10.0
+    audio_output: 64.0
+
+  gpt-audio-mini:
+    category: audio
+    input: 0.6
+    audio_input: 10.0
+    output: 2.4
+    audio_output: 20.0
+
+  gpt-4o-transcribe:
+    category: audio
+    aliases:
+      - gpt-4o-transcribe-diarize
+    input: 2.5
+    audio_input: 6.0
+    output: 10.0
+
+  gpt-4o-mini-transcribe:
+    category: audio
+    input: 1.25
+    audio_input: 3.0
+    output: 5.0
+
+  gpt-4o-mini-tts:
+    category: audio
+    input: 0.6
+    output: 0.0
+    audio_output: 12.0
+
+  # ==================== 向量嵌入 (Embeddings) ====================
+  text-embedding-3-small:
+    category: embedding
+    input: 0.02
+    output: 0.0
+
+  text-embedding-3-large:
+    category: embedding
+    input: 0.13
+    output: 0.0
+
+  text-embedding-ada-002:
+    category: embedding
+    input: 0.1
+    output: 0.0
